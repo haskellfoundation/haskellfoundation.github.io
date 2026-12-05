@@ -12,5 +12,4 @@
 # path that names no page fails the build.
 featured:
   - news/2026-09-27/save-the-date-amerihac-2027.markdown
-  - news/2026-10-30/state-of-haskell-2026.markdown
 ---
