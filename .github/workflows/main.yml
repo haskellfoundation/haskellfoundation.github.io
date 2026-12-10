@@ -44,7 +44,12 @@ jobs:
 
       - name: Configure build
         run: |
-          cabal configure --disable-optimization --semaphore -j
+          # We set an index state to prevent cache churn
+          cabal configure \
+              --index-state=2026-12-10T01:06:34Z \
+              --disable-optimization \
+              --semaphore \
+              -j
           # Generate a plan.json for caching
           cabal build all --dry-run
 
