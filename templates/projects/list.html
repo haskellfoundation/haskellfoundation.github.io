@@ -5,7 +5,29 @@ title: Projects
   $partial("templates/corners.html")$
   <div class="text-center pt-12 md:pt-20 px-12 sm:px-16 md:px-24 lg:px-36 ">
     <h1 class="text-2xl sm:text-4xl md:text-5xl">Projects</h1>
+    <p class="mission-link"><a href="#projects">Browse projects</a></p>
   </div>
+  <section id="missions">
+    <h2>Sponsor a Haskell Mission</h2>
+    <p>You can sponsor any of these three missions directly. Choose the one that matters most to your team and get in touch with the Haskell Foundation.</p>
+    <div>
+      <article>
+        <h3>Make GHC Compile Haskell Faster</h3>
+        <p>Whether you’re building an application from scratch or recompiling after a small edit, time spent waiting for GHC adds up. Your sponsorship helps compiler engineers find and fix bottlenecks across the compilation process and track performance on real Haskell projects.</p>
+        <a aria-label="Discuss sponsorship — Make GHC Compile Haskell Faster" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20GHC%20Compile%20Haskell%20Faster">Discuss sponsorship</a>
+      </article>
+      <article>
+        <h3>Make Haskell the Best Language for Agentic Development</h3>
+        <p>Haskell’s emphasis on correctness gives us a head start. Help us make tools easier for agents to discover, improve the Haskell code AI models generate, and reduce the time and memory the toolchain needs.</p>
+        <a aria-label="Discuss sponsorship — Make Haskell the Best Language for Agentic Development" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20Haskell%20the%20Best%20Language%20for%20Agentic%20Development">Discuss sponsorship</a>
+      </article>
+      <article>
+        <h3>Secure the Haskell Toolchain</h3>
+        <p>As AI agents uncover vulnerabilities faster, maintainers need help keeping pace. Your sponsorship gives the Haskell community time and resources to use frontier AI models to find vulnerabilities across the toolchain, develop fixes and have experts review and test each patch.</p>
+        <a aria-label="Discuss sponsorship — Secure the Haskell Toolchain" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Secure%20the%20Haskell%20Toolchain">Discuss sponsorship</a>
+      </article>
+    </div>
+  </section>
   <div class="mt-16 md:mt-24">
     <div class="xl:max-w-screen-xl mx-auto md:px-12 lg:px-16">
       <div class="bg-gray-800 shadow-sm px-6 sm:px-12 lg:px-16 py-16 md:py-20">
@@ -16,7 +38,7 @@ title: Projects
       </div>
     </div>
   </div>
-  <div class="mt-16 md:mt-24">
+  <div id="projects" class="mt-16 md:mt-24">
 
     $if(inprogress)$
     <div class="mb-8 text-2xl sm:text-4xl md:text-5xl text-center md:px-12">In Progress</div>
