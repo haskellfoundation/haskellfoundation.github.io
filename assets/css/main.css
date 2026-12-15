@@ -236,8 +236,8 @@ div > p + .mission-link {
 #missions article {
   display: flex;
   flex-direction: column;
-  background: #f6f5fa;
-  border-top: 4px solid #5e5086;
+  background: var(--color-purple-50);
+  border-top: 4px solid var(--color-purple-500);
   padding: 1.5rem;
   text-align: left;
 }
@@ -245,7 +245,7 @@ div > p + .mission-link {
 #missions h3 {
   font-size: 1.42rem;
   line-height: 1.23;
-  color: #453768;
+  color: var(--color-purple-800);
   margin-bottom: 1rem;
   font-weight: 600;
 }
@@ -256,7 +256,7 @@ div > p + .mission-link {
 }
 
 #missions a, .mission-link a {
-  color: #58457e;
+  color: var(--color-purple-700);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;

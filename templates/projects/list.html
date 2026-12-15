@@ -11,21 +11,13 @@ title: Projects
     <h2>Sponsor a Haskell Mission</h2>
     <p>You can sponsor any of these three missions directly. Choose the one that matters most to your team and get in touch with the Haskell Foundation.</p>
     <div>
+      $for(missions)$
       <article>
-        <h3>Make Haskell Builds Faster</h3>
-        <p>Whether you’re building an application from scratch or recompiling after a small edit, time spent waiting for builds adds up. Your sponsorship helps engineers find and fix bottlenecks across the build process and track performance on real Haskell projects.</p>
-        <a aria-label="Discuss sponsorship — Make Haskell Builds Faster" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20Haskell%20Builds%20Faster">Discuss sponsorship</a>
+        <h3>$title$</h3>
+        $body$
+        <a aria-label="Discuss sponsorship — $title$" href="mailto:sponsorship@haskell.foundation?subject=$subject$">Discuss sponsorship</a>
       </article>
-      <article>
-        <h3>Make Haskell the Best Language for Agentic Development</h3>
-        <p>Haskell’s emphasis on correctness gives us a head start. Help us make tools easier for agents to discover, improve the Haskell code AI models generate, and reduce the time and memory the toolchain needs.</p>
-        <a aria-label="Discuss sponsorship — Make Haskell the Best Language for Agentic Development" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20Haskell%20the%20Best%20Language%20for%20Agentic%20Development">Discuss sponsorship</a>
-      </article>
-      <article>
-        <h3>Secure the Haskell Toolchain</h3>
-        <p>As AI agents uncover vulnerabilities faster, maintainers need help keeping pace. Your sponsorship gives the Haskell community time and resources to use frontier AI models to find vulnerabilities across the toolchain, develop fixes and have experts review and test each patch.</p>
-        <a aria-label="Discuss sponsorship — Secure the Haskell Toolchain" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Secure%20the%20Haskell%20Toolchain">Discuss sponsorship</a>
-      </article>
+      $endfor$
     </div>
   </section>
   <div class="mt-16 md:mt-24">
