@@ -9,7 +9,6 @@
   outputs =
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ ];
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -23,6 +22,7 @@
           ...
         }:
         let
+          # Fixes the GHC; the package, the shell and HLS derive from it.
           haskellPkgs = pkgs.haskellPackages;
 
           # Only the Haskell sources; the site content is read at run time.
@@ -44,12 +44,15 @@
             packages = _: [ haskell-foundation ];
 
             nativeBuildInputs = [
-              # Node; pinned to same version as CI.
+              # Node; the same major version as CI (`node-version` in
+              # .github/workflows/main.yml).
               pkgs.nodejs_24
 
-              # Haskell.
+              # Haskell. HLS must be built for the shell's GHC; cabal-install
+              # works with any, and the top-level one is the cached,
+              # executable-only build of `haskellPackages.cabal-install`.
               pkgs.cabal-install
-              pkgs.haskell-language-server
+              haskellPkgs.haskell-language-server
 
               # Screenshotting pages during design work.
               (pkgs.python3.withPackages (ps: [ ps.playwright ]))
@@ -61,6 +64,5 @@
             };
           };
         };
-      flake = { };
     };
 }
