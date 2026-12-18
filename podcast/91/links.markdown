@@ -22,3 +22,4 @@
 - [Expression problem](https://en.wikipedia.org/wiki/Expression_problem)
 - [paper: Michael Gordon, Robin Milner, L. Morris, Malcolm Newey, Christopher Wadsworth - A Metalanguage for Interactive Proof in LCF](https://dl.acm.org/doi/abs/10.1145/512760.512773)
 - [Beyond Church encoding: Boehm-Berarducci isomorphism of algebraic data types and polymorphic lambda-terms](https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html)
+- [paper: Richard Bird - Using circular programs to eliminate multiple traversals of data](https://link.springer.com/article/10.1007/BF00264249)
