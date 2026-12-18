@@ -24,7 +24,7 @@ npm run build      # compile -> ../../assets/css/tailwind.built.css
 npm run watch      # same, then recompile on source/content changes
 ```
 
-Pair `npm run watch` with `<stack exec --|cabal run> site -- watch`: postcss
+Pair `npm run watch` with `cabal run site -- watch`: postcss
 writes the built CSS, Hakyll copies it into `_site` and reloads. Note that
 `--watch` only ever *adds* utilities, so finish with a one-shot `npm run build`
 before committing (see [../../CONTRIBUTING.md](../../CONTRIBUTING.md)).

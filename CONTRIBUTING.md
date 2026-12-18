@@ -47,27 +47,23 @@ If you would like to contribute code to fix a bug, add a new feature, or otherwi
 
 ## Building the site
 
-The site can be built with either [Stack](https://docs.haskellstack.org) or [Cabal](https://www.haskell.org/cabal/) — use whichever you prefer.
-
-To build the project:
+The site is built with [Cabal](https://www.haskell.org/cabal/). `cabal.project` pins the Hackage index, so fetch a recent enough one first:
 
 ```bash
-stack build   # with Stack
-cabal build   # with Cabal
+cabal update
+cabal build
 ```
 
 Once the project has built (which can take a while due to the dependencies for Hakyll), generate the site with:
 
 ```bash
-stack exec -- site build   # with Stack
-cabal run site -- build    # with Cabal
+cabal run site -- build
 ```
 
 and for development (a server that rebuilds on change):
 
 ```bash
-stack exec -- site watch   # with Stack
-cabal run site -- watch    # with Cabal
+cabal run site -- watch
 ```
 
 The site will be built in the `_site` directory, and you can open the files in your browser of choice. Due to a Hakyll issue, some sponsor logos will not show up correctly. This is expected behavior, and should be fine for the deployed site.
@@ -84,7 +80,7 @@ Three files matter:
 
 ### Do I need Node installed?
 
-**No, if you are only editing content or Haskell code.** Hakyll copies the checked-in `assets/css/tailwind.built.css` into the site, so `stack exec -- site build` alone gives you the real stylesheet — no Node toolchain required. This keeps the site accessible to contributors of all skill sets.
+**No, if you are only editing content or Haskell code.** Hakyll copies the checked-in `assets/css/tailwind.built.css` into the site, so `cabal run site -- build` alone gives you the real stylesheet — no Node toolchain required. This keeps the site accessible to contributors of all skill sets.
 
 **Yes, if you are changing the appearance** — that is, editing `assets/css/tailwind.css`, `assets/css/main.css`, `tools/tailwind/postcss.config.js`, or *using a Tailwind class the site did not use before* (Tailwind only emits the classes it finds, so a brand-new class has no CSS until the compiler runs). You will need [Node.js](https://nodejs.org). The toolchain lives in [`tools/tailwind/`](tools/tailwind/) (see its README), separate from the Hakyll project, so run npm from there:
 
@@ -104,7 +100,7 @@ If you do not want to install `npm` globally and have `nix` available, `nix deve
 Run both watchers and the two chain into each other — postcss writes `assets/css/tailwind.built.css`, which Hakyll then copies into `_site` and reloads:
 
 ```bash
-cabal run site -- watch &            # or: stack exec -- site watch
+cabal run site -- watch &
 cd tools/tailwind && npm run watch
 ```
 
@@ -119,7 +115,7 @@ The general steps are:
 1. Check out the `hakyll` branch
 2. Install Haskell and Node.js
 3. Restore the cached build artefacts
-4. Build the `site` executable
+4. Build the dependencies, cache them, then build the `site` executable
 5. Rebuild the site contents using the `site` executable (this copies the checked-in CSS into `_site`)
 6. Recompile the CSS (`cd tools/tailwind && npm ci && npm run build`) and fail if the committed `assets/css/tailwind.built.css` has drifted
 7. Check out the `main` branch
