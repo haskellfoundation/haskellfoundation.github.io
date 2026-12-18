@@ -13,13 +13,12 @@ cabal-dev
 .hsenv
 .cabal-sandbox/
 cabal.sandbox.config
+cabal.project.local
 *.prof
 *.aux
 *.hp
-.stack-work/
 _cache/
 _site/
-stack.yaml.lock
 dist-newstyle/
 
 ### NodeJS ###
