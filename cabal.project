@@ -1,0 +1,10 @@
+packages: .
+
+-- Pin the Hackage snapshot, so local builds and CI resolve the same plan.
+index-state: 2026-12-10T01:06:34Z
+
+-- Compiling Pandoc and Hakyll with -O0 is much faster, and the site
+-- generator runs once per build, so its speed matters little.
+optimization: False
+
+jobs: $ncpus

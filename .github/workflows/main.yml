@@ -42,25 +42,20 @@ jobs:
         with:
           ghc-version: ${{ env.GHC_VERSION }}
 
-      - name: Configure build
-        run: |
-          # We set an index state to prevent cache churn
-          cabal configure \
-              --index-state=2026-12-10T01:06:34Z \
-              --disable-optimization \
-              --semaphore \
-              -j
-          # Generate a plan.json for caching
-          cabal build all --dry-run
+      # Writes dist-newstyle/cache/plan.json, hashed into the cache key below.
+      - name: Plan build
+        run: cabal build all --dry-run
 
       - uses: actions/setup-node@v6
         name: Setup NodeJS
         with:
           node-version: 24
 
-      - name: Cache Cabal store
+      # Restore and save are separate steps so the dependencies are cached as
+      # soon as they are built, even if a later step fails.
+      - name: Restore Cabal store
         id: cabal-store-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ${{ steps.setup.outputs.cabal-store }}
           key: ${{ runner.os }}-ghc-${{ env.GHC_VERSION }}-build-${{ hashFiles('**/plan.json') }}
@@ -70,8 +65,8 @@ jobs:
       - name: Build site dependencies
         run: cabal build --only-dependencies haskell-foundation:exe:site
 
-      - name: Save cached dependencies
-        id: cache-primes-save
+      - name: Save Cabal store
+        if: steps.cabal-store-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ steps.setup.outputs.cabal-store }}
