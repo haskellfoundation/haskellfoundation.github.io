@@ -18,6 +18,7 @@ import Hakyll
 import Hakyll.Web.Html.RelativizeUrls (relativizeUrls)
 import Hakyll.Web.Template (loadAndApplyTemplate)
 import Hakyll.Web.Template.Context (defaultContext)
+import Network.URI (escapeURIString, isUnreserved)
 import System.FilePath (dropExtension, splitFileName, takeBaseName, takeDirectory, takeFileName, (</>))
 import System.IO (SeekMode (RelativeSeek))
 import Text.Pandoc as Pandoc (
@@ -151,6 +152,7 @@ main = hakyllWith config $ do
 
     -- projects --------------------------------------------------------------------------------------------
     match "projects/*.markdown" $ compile pandocCompiler
+    match "projects/missions/*.markdown" $ compile pandocCompiler
     create ["projects/index.html"] $ do
         route idRoute
         compile $ do
@@ -591,12 +593,20 @@ affiliatesCtx affiliates =
 -- | Partition projects into : Ideation | Proposed | In Progress | Completed
 projectsCtx :: [Item String] -> Context String
 projectsCtx projects =
-    listField "ideas" projectContext (ofMetadataField "status" "ideation" projects)
+    listField "missions" missionContext
+        (sortOn itemIdentifier <$> loadAll ("projects/missions/*.markdown" .&&. hasNoVersion))
+        <> listField "ideas" projectContext (ofMetadataField "status" "ideation" projects)
         <> listField "proposals" projectContext (ofMetadataField "status" "proposed" projects)
         <> listField "inprogress" projectContext (ofMetadataField "status" "inprogress" projects)
         <> listField "completed" projectContext (ofMetadataField "status" "completed" projects)
         <> defaultContext
   where
+    missionContext =
+        field "subject" (\item -> do
+            title <- getMetadataField' (itemIdentifier item) "title"
+            pure $ escapeURIString isUnreserved ("Sponsorship inquiry — " ++ title))
+            <> defaultContext
+
     projectContext =
         slugField "id"
             <> defaultContext
