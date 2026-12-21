@@ -29,11 +29,11 @@ textarea::placeholder {
 @layer base {
   a {
     cursor: pointer;
-    color: #6d28d9; /* purple-700 */
+    color: #5e5086; /* brand-700 */
   }
 
   a:hover {
-    color: #4c1d95; /* purple-900 */
+    color: #453768; /* brand-900 */
     text-decoration: underline;
   }
 
@@ -43,11 +43,11 @@ textarea::placeholder {
 }
 
 .arrow-link {
-  border-color: #6d28d9;
+  border-color: #5e5086; /* brand-700 */
 }
 
 .arrow-link:hover {
-  border-color: #4c1d95;
+  border-color: #453768; /* brand-900 */
 }
 
 .arrow-link {
@@ -108,7 +108,7 @@ h6 {
 }
 
 .prose a {
-  color: #7e22ce;
+  color: #5e5086; /* brand-700 */
   text-decoration: none;
   font-weight: regular;
 }

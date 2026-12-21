@@ -46,13 +46,24 @@
 @plugin "../../tools/tailwind/node_modules/@tailwindcss/typography";
 
 /*
- * fontFamily/colors below are the literal values from the Tailwind v2
- * palette this site was designed against (v2's `gray`/`blue`/`trueGray`
- * colors and `violet`-as-`purple`) — v3/v4 changed the default gray/blue
- * scales and dropped trueGray entirely, so these must be hardcoded rather
- * than aliased to Tailwind's current built-in scales, or the site's colors
- * would shift. main.css's hand-written rgba() values (e.g. `a` link color)
- * are also drawn from this same palette, so keep them in sync.
+ * fontFamily/colors below are hardcoded, not aliased to Tailwind's built-in
+ * scales.
+ *
+ * `gray`/`blue`/`trueGray` are the literal values from the Tailwind v2 palette
+ * this site was designed against: v3/v4 changed the default gray/blue scales
+ * and dropped trueGray entirely, so aliasing would shift the site's colors.
+ *
+ * `brand` is the Haskell Foundation logo's muted purple
+ * (assets/images/logos/hf-logo-svg.svg). It replaced v2's violet-as-`purple`
+ * step for step, so that contrast ratios stayed as they were: each step keeps
+ * that violet step's relative luminance, at the hue of `brand-700` (OKLCH
+ * 295°) and about 40% of the violet's chroma. Three steps are pinned to the
+ * logo and the mission cards' original design, and are off by at most 0.011
+ * in luminance: `brand-50` #f6f5fa, `brand-700` #5e5086 (the logo's #5F5187)
+ * and `brand-900` #453768 (the logo's #473B62).
+ *
+ * main.css's hand-written colors (e.g. the `a` link color) are drawn from
+ * these same scales, so keep them in sync.
  */
 @theme {
   --font-sans: 'Maven Pro', sans-serif;
@@ -93,14 +104,14 @@
   --color-trueGray-800: #262626;
   --color-trueGray-900: #171717;
 
-  --color-purple-50: #f5f3ff;
-  --color-purple-100: #ede9fe;
-  --color-purple-200: #ddd6fe;
-  --color-purple-300: #c4b5fd;
-  --color-purple-400: #a78bfa;
-  --color-purple-500: #8b5cf6;
-  --color-purple-600: #7c3aed;
-  --color-purple-700: #6d28d9;
-  --color-purple-800: #5b21b6;
-  --color-purple-900: #4c1d95;
+  --color-brand-50: #f6f5fa;
+  --color-brand-100: #eceaf3;
+  --color-brand-200: #dcd8e9;
+  --color-brand-300: #c1bbd8;
+  --color-brand-400: #a197c1;
+  --color-brand-500: #8073a9;
+  --color-brand-600: #6c5d97;
+  --color-brand-700: #5e5086;
+  --color-brand-800: #4f4075;
+  --color-brand-900: #453768;
 }
