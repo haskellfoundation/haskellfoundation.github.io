@@ -23,6 +23,7 @@ import System.FilePath (dropExtension, splitFileName, takeBaseName, takeDirector
 import System.IO (SeekMode (RelativeSeek))
 import Text.Pandoc as Pandoc (
     Block (Para, Plain),
+    Inline (RawInline),
     Extension (Ext_tex_math_dollars),
     Pandoc (..),
     ReaderOptions (readerExtensions),
@@ -34,6 +35,7 @@ import Text.Pandoc as Pandoc (
 import Text.Pandoc.ImageSize (ImageSize (pxX, pxY), imageSize)
 import qualified Text.Pandoc.Templates as PandocTemplates
 import Text.Pandoc.Transforms (headerShift)
+import Text.Pandoc.Walk (walk)
 
 import Debug.Trace (trace)
 
@@ -392,7 +394,7 @@ main = hakyllWith config $ do
              in ctx </> dropExtension nameMd </> "index.html"
         let ctxt =
                 mconcat
-                    [defaultContext, reportCtx]
+                    [reportCtx, defaultContext]
         compile $ do
             sponsors <- buildBoilerplateCtx Nothing
             let readerOpts =
@@ -531,6 +533,7 @@ boilerPlateCtx mtitle sponsors =
         , field "description" $ \item -> do
             desc <- loadBody (setVersion (Just "description") (itemIdentifier item))
             if null desc then noResult "Description empty" else pure (escapeHtml desc)
+        , field "year" $ \_ -> formatTime defaultTimeLocale "%Y" <$> buildDay
         , defaultContext
         ]
 
@@ -701,7 +704,7 @@ upcomingEventsCtx evts =
         <> defaultContext
   where
     upcomingEvents es = do
-        today <- utctDay <$> unsafeCompiler getCurrentTime
+        today <- buildDay
         sortOnM (fmap eventStarts . eventDates) =<< filterM (fmap ((>= today) . eventEnds) . eventDates) es
 
 -- | A single event, with the date range the templates show derived from 'EventDates'.
@@ -753,7 +756,7 @@ partnershipCtx evts =
 
 allReportsCtx :: [Item String] -> Context String
 allReportsCtx evts =
-    listField "reports" (defaultContext <> reportCtx) (pure evts)
+    listField "reports" (reportCtx <> defaultContext) (pure evts)
         <> defaultContext
 
 reportCtx :: Context String
@@ -762,6 +765,12 @@ reportCtx = dateField "date" "%B %d, %0Y"
 --------------------------------------------------------------------------------------------------------
 -- UTILS -----------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
+
+{- | The day the site is built (UTC). Whatever depends on it is only as fresh
+as the last deploy; the weekly scheduled run bounds that to a week.
+-}
+buildDay :: Compiler Day
+buildDay = utctDay <$> unsafeCompiler getCurrentTime
 
 {- | Fail (rather than return an empty list) when nothing is left, so that the
 'listField' built from the result is *absent* and `$if(...)$` in templates is
@@ -902,7 +911,7 @@ pandocPlainCompiler =
     cached "pandocPlainCompiler" $
         getResourceBody
             >>= readPandocWith defaultHakyllReaderOptions
-            >>= pure . fmap firstPara
+            >>= pure . fmap (walk dropRaw . firstPara)
             >>= pure . writePandocPlainWith defaultHakyllWriterOptions
 
 {- | Write a document's first paragraph (as plain text) using pandoc, with the supplied options
@@ -920,6 +929,15 @@ writePandocPlainWith wopt (Item itemi doc) =
     case runPure $ writePlain wopt doc of
         Left err -> error $ "Hakyll.Web.Pandoc.writePandocWith: " ++ show err
         Right item' -> Item itemi $ T.unpack item'
+
+{- | Drop raw markup (inline HTML, say): the plain-text writer would print it
+verbatim, as `` `<a href="…">`{=html} ``. The text between the tags stays.
+-}
+dropRaw :: [Pandoc.Inline] -> [Pandoc.Inline]
+dropRaw = filter (not . isRaw)
+  where
+    isRaw (Pandoc.RawInline _ _) = True
+    isRaw _ = False
 
 -- | Finds the first regular paragraph of a Pandoc doc
 firstPara :: Pandoc.Pandoc -> Pandoc.Pandoc

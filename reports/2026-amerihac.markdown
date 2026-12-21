@@ -13,7 +13,7 @@ Jane Street hosted us at their offices in New York, it's difficult to overstate 
 
 We had folks from all over: East and West coasts, Colorado, Michigan, Canada (not just me!), UK, The Netherlands, and even one attendee from Argentina! It's clear that there was an appetite for such an event. Here's an impromptu group photo:
 
-![amerihac-group-photo|666x500, 75%](https://haskell.foundation/assets/images/amerihac/amerihac-group-photo.jpg)
+![](https://haskell.foundation/assets/images/amerihac/amerihac-group-photo.jpg){alt="Group photo of the AmeriHac attendees"}
 
 These events are a great way to catch up with Haskellers that you've interacted with online for a while, but only meet rarely, if ever. It's also a great way to _be introduced_ to the Haskell community. Richard mentioned that five or so people came up to him saying something like, "I've been into Haskell for a few years, but this is the first time I've actually met another Haskeller in person." That, to me, is the whole point. There is clearly pent-up demand for this kind of gathering.
 
@@ -21,7 +21,7 @@ These events are a great way to catch up with Haskellers that you've interacted 
 
 The morning keynotes worked well, both as a way to get the day started and as a community touchstone. Each talk generated a good amount of discussion, with speakers being surrounded by attendees afterwards. This is great!
 
-![avi-talk|666x500, 75%](https://haskell.foundation/assets/images/amerihac/avi-talk.jpg)
+![](https://haskell.foundation/assets/images/amerihac/avi-talk.jpg){alt="A speaker at a lectern giving a keynote talk"}
 
 
 There were some healthy groups of folks working on projects togeher. GHC, Hackage, Transformers-MTL, Data-Haskell, folks working on Zero-Knowledge Proofs, among others. @sclv did a great job helping folks get acquainted with the Hackage codebase, thank you!
@@ -34,7 +34,7 @@ The number one question I got all weekend was "will you be doing this again next
 
 **Advertise to students directly**: Aside from a contingent of UMD students (the group shown below decided to port their course compiler to Haskell), there weren't many students around. I think this was a missed opportunity. We should target student communities and forums for advertising next year.
 
-![people-hacking-2|666x500, 75%](https://haskell.foundation/assets/images/amerihac/people-hacking-2.jpg)
+![](https://haskell.foundation/assets/images/amerihac/people-hacking-2.jpg){alt="A group of students with laptops around a low table"}
 
 **Have an explicit beginner track**: The lack of a beginner track was shortsighted. While I do believe that the self-organization of the event is one of its charms, beginners don't know enough to know what they're interested in or maybe don't even know Haskell well enough to do much! Next year we should have an explicit beginner track with a tutorial or starter project, just like ZuriHac does.
 
@@ -50,7 +50,7 @@ I want to thank Jane Street for their extraordinary hospitality, Richard for mak
 If this was your first Haskell event, I hope it wasn't your last!
 
 Folks hacking:
-![people-hacking|666x500, 75%](https://haskell.foundation/assets/images/amerihac/people-hacking.jpg)
+![](https://haskell.foundation/assets/images/amerihac/people-hacking.jpg){alt="A room full of attendees hacking at tables with laptops"}
 
 
 -Jose

@@ -11,6 +11,7 @@ executable site
                   , monadlist
                   , network-uri
                   , pandoc >=3.2 && <3.8
+                  , pandoc-types
                   , filepath ^>= 1.5
                   , text
                   , time
