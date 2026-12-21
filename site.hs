@@ -394,7 +394,7 @@ main = hakyllWith config $ do
              in ctx </> dropExtension nameMd </> "index.html"
         let ctxt =
                 mconcat
-                    [defaultContext, reportCtx]
+                    [reportCtx, defaultContext]
         compile $ do
             sponsors <- buildBoilerplateCtx Nothing
             let readerOpts =
@@ -755,7 +755,7 @@ partnershipCtx evts =
 
 allReportsCtx :: [Item String] -> Context String
 allReportsCtx evts =
-    listField "reports" (defaultContext <> reportCtx) (pure evts)
+    listField "reports" (reportCtx <> defaultContext) (pure evts)
         <> defaultContext
 
 reportCtx :: Context String
