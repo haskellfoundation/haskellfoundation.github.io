@@ -54,38 +54,6 @@ whoWeAreMenu.addEventListener('mouseout', function(event) {
   }, 200);
 }, true);
 
-// Affiliation
-const affiliatesButton = document.getElementById('affiliates-nav-item');
-const affiliatesMenu = document.getElementById('affiliates-nav-item-menu');
-
-
-let affiliatesButtonTimeout = null;
-let affiliatesMenuTimeout = null;
-
-affiliatesButton.addEventListener('mouseover', () => {
-  clearTimeout(affiliatesMenuTimeout);
-  affiliatesMenu.classList.remove('hidden');
-});
-affiliatesButton.addEventListener('mouseout', () => {
-  affiliatesButtonTimeout = setTimeout(() => {
-	affiliatesMenu.classList.add('hidden');
-  }, 200);
-});
-
-affiliatesMenu.addEventListener('mouseover', () => {
-  clearTimeout(affiliatesButtonTimeout);
-});
-affiliatesMenu.addEventListener('mouseout', function(event) {
-  var e = event.toElement || event.relatedTarget;
-  if (e.parentNode == this || e == this) {
-	 return;
-  }
-  affiliatesMenuTimeout = setTimeout(() => {
-	affiliatesMenu.classList.add('hidden');
-  }, 200);
-}, true);
-
-
 // News
 const newsButton = document.getElementById('news-nav-item');
 const newsMenu = document.getElementById('news-nav-item-menu');
