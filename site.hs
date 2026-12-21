@@ -85,7 +85,14 @@ retiredPages :: [(Identifier, String)]
 retiredPages =
     -- Was an announcement whose only content was a pointer to the job ad; the
     -- ad is now pinned on the home page directly (see 'featuredCuration').
-    [("news/2026-08-10/head-of-development.html", "/careers/head-of-development.html")]
+    [ ("news/2026-08-10/head-of-development.html", "/careers/head-of-development.html")
+    -- Pages that were renamed or moved.
+    , ("careers/ed.html", "/careers/executive-director.html")
+    , ("news/2026-11-02/monthly-update.html", "/news/2026-11-02/haskell-foundation-update-october-2026.html")
+    , ("podcast/1/transcript/index.html", "/podcast/1/")
+    , ("podcast/2/transcript/index.html", "/podcast/2/")
+    , ("podcast/3/transcript/index.html", "/podcast/3/")
+    ]
 
 --------------------------------------------------------------------------------------------------------
 -- MAIN GENERATION -------------------------------------------------------------------------------------
@@ -104,7 +111,8 @@ main = hakyllWith config $ do
         route idRoute
         compile copyFileCompiler
 
-    match "sw.js" $ do
+    -- GitHub Pages reads the custom domain from this file.
+    match "CNAME" $ do
         route idRoute
         compile copyFileCompiler
 
