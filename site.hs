@@ -136,19 +136,6 @@ main = hakyllWith config $ do
                 >>= loadAndApplyTemplate "templates/boilerplate.html" sponsors
                 >>= relativizeUrls
 
-    -- affiliates ------------------------------------------------------------------------------------------
-    match "affiliates/*.markdown" $ compile pandocCompiler
-    create ["affiliates/index.html"] $ do
-        route idRoute
-        compile $ do
-            sponsors <- buildBoilerplateCtx (Just "Affiliates")
-            ctx <- affiliatesCtx . sortOn itemIdentifier <$> loadAll ("affiliates/*.markdown" .&&. hasNoVersion)
-
-            makeItem ""
-                >>= loadAndApplyTemplate "templates/affiliates/list.html" ctx
-                >>= loadAndApplyTemplate "templates/boilerplate.html" sponsors
-                >>= relativizeUrls
-
     -- projects --------------------------------------------------------------------------------------------
     match "projects/*.markdown" $ compile pandocCompiler
     create ["projects/index.html"] $ do
@@ -576,15 +563,6 @@ logoSize item = do
         if pxX size > maxLogoWidth
             then Left $ show (pxX size) <> " px wide, more than " <> show maxLogoWidth <> " px"
             else Right size
-
--- affiliates ------------------------------------------------------------------------------------------
-
--- | Partition affiliates into affiliates and pending
-affiliatesCtx :: [Item String] -> Context String
-affiliatesCtx affiliates =
-    listField "affiliated" defaultContext (ofMetadataField "status" "affiliated" affiliates)
-        <> listField "pending" defaultContext (ofMetadataField "status" "pending" affiliates)
-        <> defaultContext
 
 -- projects --------------------------------------------------------------------------------------------
 
