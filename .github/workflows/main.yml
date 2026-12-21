@@ -23,6 +23,14 @@ on:
 permissions:
   contents: write
 
+# Every run on the `hakyll` branch deploys the site, and so, we queue them.
+# Otherwise, two runs overlap, and since the deploy action force-pushes, the
+# one that finishes last wins, even if it built an older commit. GitHub keeps
+# at most one pending run per group; a newer run replaces it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
