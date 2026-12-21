@@ -66,7 +66,7 @@ and for development (a server that rebuilds on change):
 cabal run site -- watch
 ```
 
-The site will be built in the `_site` directory, and you can open the files in your browser of choice. Due to a Hakyll issue, some sponsor logos will not show up correctly. This is expected behavior, and should be fine for the deployed site.
+The site will be built in the `_site` directory, and you can open the files in your browser of choice.
 
 ## Styling (CSS / Tailwind)
 
