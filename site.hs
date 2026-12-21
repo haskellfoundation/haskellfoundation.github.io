@@ -533,6 +533,7 @@ boilerPlateCtx mtitle sponsors =
         , field "description" $ \item -> do
             desc <- loadBody (setVersion (Just "description") (itemIdentifier item))
             if null desc then noResult "Description empty" else pure (escapeHtml desc)
+        , field "year" $ \_ -> formatTime defaultTimeLocale "%Y" <$> buildDay
         , defaultContext
         ]
 
@@ -703,7 +704,7 @@ upcomingEventsCtx evts =
         <> defaultContext
   where
     upcomingEvents es = do
-        today <- utctDay <$> unsafeCompiler getCurrentTime
+        today <- buildDay
         sortOnM (fmap eventStarts . eventDates) =<< filterM (fmap ((>= today) . eventEnds) . eventDates) es
 
 -- | A single event, with the date range the templates show derived from 'EventDates'.
@@ -764,6 +765,12 @@ reportCtx = dateField "date" "%B %d, %0Y"
 --------------------------------------------------------------------------------------------------------
 -- UTILS -----------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
+
+{- | The day the site is built (UTC). Whatever depends on it is only as fresh
+as the last deploy; the weekly scheduled run bounds that to a week.
+-}
+buildDay :: Compiler Day
+buildDay = utctDay <$> unsafeCompiler getCurrentTime
 
 {- | Fail (rather than return an empty list) when nothing is left, so that the
 'listField' built from the result is *absent* and `$if(...)$` in templates is
