@@ -13,8 +13,9 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # Also run weekly to keep the Github cache warm, else the next deploy
-  # takes >30mins
+  # Also run and deploy weekly. Thereby, finished events disappear from the
+  # home page (the build date determines which events are upcoming), and the
+  # GitHub cache stays warm (otherwise, the next deploy takes >30 minutes).
   schedule:
     - cron: '0 7 * * 1'  # 8AM CET/11PM PT on Mondays
 
@@ -33,8 +34,6 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: haskell-actions/setup@v2
         id: setup
@@ -103,15 +102,10 @@ jobs:
       - name: Deploy
         # Deploy only from non-pull-request changes to hakyll branch
         if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/hakyll'}}
-        run: |
-            git config user.name github-actions
-            git config user.email github-actions@github.com
-            git checkout main
-            git pull --rebase
-            # Overwrite existing files with new files
-            cp -a -v _site/. .
-            #  Commit
-            git add --all
-            git commit --allow-empty -m "[`date '+%F %T %Z'`] New release [ci skip]"
-            # Push
-            git push origin main:main
+        # Commits _site to gh-pages, if anything changed. With `clean` (on
+        # by default), it deletes from gh-pages what _site lacks, so a page
+        # that the site does not build anymore goes offline.
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        with:
+          folder: _site
+          branch: gh-pages
