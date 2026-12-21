@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+  <link rel="mask-icon" href="../assets/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- other -->
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" data-ssr name="viewport">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Maven+Pro:wght@400;500;700&family=Playfair+Display:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/all.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/regular.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/brands.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="alternate" type="application/rss+xml" href="https://feeds.buzzsprout.com/1817535.rss">
+  <script src="../assets/js/main.js" defer></script>
+  <!-- from https://stackoverflow.com/questions/33986976/how-can-i-remove-a-buggy-service-worker-or-implement-a-kill-switch/62154131#62154131
+        attempt to fix: https://github.com/haskellfoundation/haskellfoundation.github.io/issues/70
+  -->
+  <script>
+    if (navigator && navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration('/').then(function(registration) {
+        if (registration) {
+          registration.update();
+          registration.unregister();
+        }
+      });
+    }
+  </script>
+
+  <!-- metadata -->
+  <title>Projects</title>
+  <meta property="og:title" content="Projects">
+  
+
+</head>
+
+<body class="relative">
+
+  <!-- This is the mobile fly-out menu - outside document flow. -->
+  <div id="nav-backdrop" class="fixed z-10 inset-0 hidden"></div>
+
+<div id="mobile-nav" class="fixed z-20 top-0 right-0 w-full sm:w-1/2 max-h-full overflow-auto hidden rounded-b shadow-lg bg-white px-4">
+
+  <div class="pt-6 flex justify-between">
+
+    <div>
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="68" height="52" alt="Logo of the Haskell Foundation" />
+      <div class="text-sm mt-2 text-gray-500">The Haskell Foundation</div>
+    </div>
+
+    <div class>
+      <button id="mobile-nav-close" type="button" class="inline-flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+    <a href="../" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Home</a>
+
+    <div class="block py-3 border-t border-gray-300 text-lg font-medium text-gray-500">About</div>
+    <a href="../who-we-are" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Board of Directors</a>
+    <a href="../technical-leadership" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Technical Leadership</a>
+    <a href="../contact" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Contact</a>
+    <a href="../vision" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Vision</a>
+    <a href="../careers" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Careers</a>
+    <a href="../who-we-are/past-boards" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Past People</a>
+
+    <a href="../podcast" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Podcast</a>
+
+    <a href="../projects" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Projects</a>
+
+    <a href="../partnerships" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Partnerships</a>
+
+    <a href="../donations" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Sponsorship</a>
+
+    <div class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium text-gray-500">News and Info</div>
+    <a href="../news" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">News</a>
+    <a href="../events" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Events</a>
+    <a href="../news/press" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Press</a>
+    <a href="../reports" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Reports</a>
+    <a href="../resources" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Resources</a>
+    <a href="../faq" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">FAQ</a>
+
+    <a href="https://donorbox.org/donation-button-52?" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Donate</a>
+
+  </div>
+
+</div>
+
+
+  <!-- Document flow begins here -->
+  <div class="min-h-screen flex flex-col">
+    <div>
+      <nav class="max-w-screen-xl mx-auto px-4 pt-6 sm:pt-12 sm:px-6 flex items-center justify-between justify-self-stretch">
+
+  <div>
+    <a href="../">
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" alt="The Haskell Foundation homepage" />
+      <div class="text-sm mt-2 text-gray-500"></div>
+    </a>
+  </div>
+
+  <nav class="hidden lg:block">
+    <ul class="flex space-x-8 xl:space-x-12">
+
+
+      <li class="relative">
+        <a href="../who-we-are" id="who-we-are-nav-item">About</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="who-we-are-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are">
+            Board of Directors
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../technical-leadership">
+            Technical Leadership
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../contact">Contact</a>
+
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../vision">Vision</a>
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../careers">Careers</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are/past-boards">
+            Past People
+          </a>
+        </div>
+
+      </li>
+
+      <li class="relative">
+        <a href="../podcast">Podcast</a>
+      </li>
+
+      <li class="relative">
+        <a href="../projects">Projects</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../partnerships">Partnerships</a>
+      </li>
+
+      <li class="relative">
+        <a href="../donations">Sponsorship</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../news" id="news-nav-item">News and Info</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="news-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news">
+            News
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../events">
+            Events
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news/press">
+            Press
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../reports">Reports</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../resources">Resources</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../faq">FAQ</a>
+        </div>
+
+      </li>
+
+
+      <li class="relative">
+          <a class="dbox-donation-page-button bg-brand-700" href="https://donorbox.org/donation-button-52?" style="color: rgb(255, 255, 255); text-decoration: none; font-family: Verdana, sans-serif; display: flex; gap: 8px; width: fit-content; font-size: 16px; border-radius: 5px; line-height: 24px; padding: 8px 24px;"><img src="https://donorbox.org/images/white_logo.svg">Donate</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="absolute right-0 lg:hidden self-start">
+    <button id="mobile-nav-open" type="button" class="mr-4 flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none" aria-label="Main menu" aria-haspopup="true">
+      <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+</nav>
+
+    </div>
+
+    <div class="flex-grow">
+      <div class="max-w-screen-xl mx-auto py-16 md:py-24">
+  <div class="sm:px-6 lg:px-16">
+  <div class="relative">
+    <div class="absolute top-0 left-0 border-t border-l border-brand-50 h-10 md:h-20 w-10 md:w-20">
+      <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-100 h-10 md:h-20 w-10 md:w-20">
+        <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-200 h-10 md:h-20 w-10 md:w-20">
+          <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-300 h-10 md:h-20 w-10 md:w-20">
+            <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-400 h-10 md:h-20 w-10 md:w-20">
+              <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-500 h-10 md:h-20 w-10 md:w-20"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute top-0 right-0 border-t border-r border-brand-50 h-10 md:h-20 w-10 md:w-20">
+      <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-100 h-10 md:h-20 w-10 md:w-20">
+        <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-200 h-10 md:h-20 w-10 md:w-20">
+          <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-300 h-10 md:h-20 w-10 md:w-20">
+            <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-400 h-10 md:h-20 w-10 md:w-20">
+              <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-500 h-10 md:h-20 w-10 md:w-20"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="text-center pt-12 md:pt-20 px-12 sm:px-16 md:px-24 lg:px-36 ">
+    <h1 class="text-2xl sm:text-4xl md:text-5xl">Projects</h1>
+    <p class="mt-4 text-lg"><a class="font-medium underline underline-offset-3" href="#projects">Browse projects</a></p>
+  </div>
+  <section id="missions" class="mt-10 px-6 md:px-12 lg:px-16 text-center scroll-mt-20">
+    <h2 class="text-3xl md:text-4xl">Sponsor a Haskell Mission</h2>
+    <p class="mt-4 max-w-2xl mx-auto text-lg">You can sponsor any of these three missions directly. Choose the one that matters most to your team and get in touch with the Haskell Foundation.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-3 text-left">
+      
+      <article class="flex flex-col bg-brand-50 border-t-4 border-brand-700 p-6">
+        <h3 class="mb-4 text-2xl text-brand-900">Make Haskell Builds Faster</h3>
+        <p>Whether you’re building an application from scratch or recompiling after a small edit, time spent waiting for builds adds up. Your sponsorship helps engineers find and fix bottlenecks across the build process and track performance on real Haskell projects.</p>
+        <a class="mt-auto pt-5 font-medium underline underline-offset-3" aria-label="Discuss sponsorship — Make Haskell Builds Faster" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20Haskell%20Builds%20Faster">Discuss sponsorship</a>
+      </article>
+      
+      <article class="flex flex-col bg-brand-50 border-t-4 border-brand-700 p-6">
+        <h3 class="mb-4 text-2xl text-brand-900">Make Haskell the Best Language for Agentic Development</h3>
+        <p>Haskell’s emphasis on correctness gives us a head start. Help us make tools easier for agents to discover, improve the Haskell code AI models generate, and reduce the time and memory the toolchain needs.</p>
+        <a class="mt-auto pt-5 font-medium underline underline-offset-3" aria-label="Discuss sponsorship — Make Haskell the Best Language for Agentic Development" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Make%20Haskell%20the%20Best%20Language%20for%20Agentic%20Development">Discuss sponsorship</a>
+      </article>
+      
+      <article class="flex flex-col bg-brand-50 border-t-4 border-brand-700 p-6">
+        <h3 class="mb-4 text-2xl text-brand-900">Secure the Haskell Toolchain</h3>
+        <p>As AI agents uncover vulnerabilities faster, maintainers need help keeping pace. Your sponsorship gives the Haskell community time and resources to use frontier AI models to find vulnerabilities across the toolchain, develop fixes and have experts review and test each patch.</p>
+        <a class="mt-auto pt-5 font-medium underline underline-offset-3" aria-label="Discuss sponsorship — Secure the Haskell Toolchain" href="mailto:sponsorship@haskell.foundation?subject=Sponsorship%20inquiry%20%E2%80%94%20Secure%20the%20Haskell%20Toolchain">Discuss sponsorship</a>
+      </article>
+      
+    </div>
+  </section>
+  <div class="mt-16 md:mt-24">
+    <div class="xl:max-w-screen-xl mx-auto md:px-12 lg:px-16">
+      <div class="bg-gray-800 shadow-sm px-6 sm:px-12 lg:px-16 py-16 md:py-20">
+        <h2 class="text-gray-50 font-normal text-3xl md:text-4xl text-center">Volunteering</h2>
+        <p class="mt-10 lg:text-xl text-gray-300 text-center">
+          We are always looking for help on our projects. If you would like to volunteer, please reach out to us at <a class="text-brand-200 hover:text-white" href="mailto:volunteer@haskell.foundation">volunteer@haskell.foundation</a>. If you have a proposal, we'd love to hear it!
+        </p>
+      </div>
+    </div>
+  </div>
+  <div id="projects" class="mt-16 md:mt-24 scroll-mt-24">
+
+    
+    <div class="mb-8 text-2xl sm:text-4xl md:text-5xl text-center md:px-12">In Progress</div>
+    <div class="max-w-screen-xl mx-auto grid gap-8 lg:grid-cols-2 md:px-12">
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="advisory-db">The Haskell Security Response Team</h2>
+    <p>The Security Response Team maintains the Haskell Security Advisory Database. This database can serve as the basis for Haskell-aware tooling, and it is exported to OSV, the industry-standard data source, for use in multi-language tooling.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskell/security-advisories" target="_blank">>> Haskell Security Advisory DB</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/ft.png" alt="Fraser Tweedale">
+      </div>
+      
+      <div>
+        <div class="font-medium">Fraser Tweedale</div>
+        <a class="block" href="mailto:frase+hasksec@frase.id.au">frase+hasksec@frase.id.au</a>
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="botan-bindings">Bindings to the Botan cryptographic library</h2>
+    <p>The goal of the Botan bindings project is to release Haskell bindings for the <a href="https://botan.randombit.net/">Botan cryptography library</a>. This would give the Haskell ecosystem cryptographic capabilities that are audited.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskell-cryptography/botan" target="_blank">>> Source repository</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div>
+        <div class="font-medium">Leo Dillinger</div>
+        
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="cabal-exactprint">Cabal exactprinting</h2>
+    <p>The Cabal Exactprint project aims to develop a precise parsing and printing tool for package descriptions in the cabal library.</p>
+<p>This will allow both cabal and other tools to introduce deltas into package descriptions through a typed API, simplifying the modification/addition/removal of fields, without mangling the format, structure or comments of users files.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskell/cabal/pull/12316" target="_blank">>> Cabal exactprinter framework</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div>
+        <div class="font-medium">Leana Chiang</div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div>
+        <div class="font-medium">Jappie Klooster</div>
+        
+      </div>
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="error-message-index">The Haskell Error Index</h2>
+    <p>The Haskell Error Index is a community-driven repository of detailed documentation for Haskell errors and warnings.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskellfoundation/error-message-index" target="_blank">>> https://github.com/haskellfoundation/error-message-index</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leads</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/db.png" alt="David Binder">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Binder</div>
+        <a class="block" href="mailto:D.Binder@kent.ac.uk">D.Binder@kent.ac.uk</a>
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="ghc-platform-ci">GHC Platform CI</h2>
+    <p>Bryan Richter is working full-time for the Haskell Foundation to improve GHC’s CI implementation, focusing on reliability and observability</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://gitlab.haskell.org/ghc/ghc" target="_blank">>> https://gitlab.haskell.org/ghc/ghc</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Staff</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/br.png" alt="Bryan Richter">
+      </div>
+      
+      <div>
+        <div class="font-medium">Bryan Richter</div>
+        <a class="block" href="mailto:bryan@haskell.foundation">bryan@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="haskell-org-working-group">The haskell.org Working Group</h2>
+    <p>The haskell.org Working Group is dedicated to the maintenance, both technical and editorial, of the front page of the Haskell community, <a href="https://haskell.org">https://www.haskell.org/</a></p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskell-infra/www.haskell.org" target="_blank">>> Source Repository</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Lead</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/board-members/thc.png" alt="Théophile Choutri de Tarlé">
+      </div>
+      
+      <div>
+        <div class="font-medium">Théophile Choutri de Tarlé</div>
+        <a class="block" href="mailto:hecate@haskell.foundation">hecate@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="performance-book">Haskell Optimization Handbook</h2>
+    <p>This book on writing fast Haskell code, including a detailed treatment of profilers and other measurement tools as well as optimization techniques that enable action based on profiles, was contributed to the HF by <a href="https://iohk.io/">IOG</a>, who continue to sponsor its writing. In addition to a describing tools and techniques, the book also provides case studies, showing how to dramatically improve the performance of real Haskell programs.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskellfoundation/hs-opt-handbook.github.io" target="_blank">>> Text Repository</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leader</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/jy.png" alt="Jeffrey M. Young">
+      </div>
+      
+      <div>
+        <div class="font-medium">Jeffrey M. Young</div>
+        <a class="block" href="mailto:jeffrey.young@iohk.io">jeffrey.young@iohk.io</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="revised-haskell2010-report">The Revised Haskell 2010 Report Working Group</h2>
+    <p>The Revised Haskell 2010 Report Working Group is a community-driven working group dedicated to the compilation of a new Haskell language report.</p>
+<p>See the <a href="https://blog.haskell.org/revised-haskell-2010-report/">announcement blog post</a> for more information.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskellfoundation/haskell-2010-revised-report" target="_blank">>> Source Repository</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Lead</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/db.png" alt="David Binder">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Binder</div>
+        <a class="block" href="mailto:D.Binder@kent.ac.uk">D.Binder@kent.ac.uk</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="stackage">Hosting Stackage</h2>
+    <p>The Haskell Foundation is in the process of taking over the hosting of Stackage, a widely-used repository of Haskell packages that have all been tested to work well together that was developed and hosted for many years by FPComplete.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://discourse.haskell.org/t/a-new-home-for-stackage/7632" target="_blank">>> Project Announcement</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Lead</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/br.png" alt="Bryan Richter">
+      </div>
+      
+      <div>
+        <div class="font-medium">Bryan Richter</div>
+        <a class="block" href="mailto:bryan@haskell.foundation">bryan@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+    </div>
+    
+
+    
+
+    
+
+    
+    <div class="mt-16 mb-8 text-2xl sm:text-4xl md:text-5xl text-center md:px-12">Completed</div>
+    <div class="max-w-screen-xl mx-auto grid gap-8 lg:grid-cols-2 md:px-12">
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="2023-contributors-workshop">2023 GHC Contributor's Workshop</h2>
+    <p>In order to make it easier for new contributors to get involved with GHC, the Haskell Foundation worked with OST Eastern Switerland University of Applied Sciences and the GHC developers to organize a three-day hands-on introduction, which was attended by 43 in-person participants, nine speakers from the GHC project, and six additional volunteers from the HF, OST, and the GHC project. This hybrid-online event was recorded, and the videos are available on <a href="https://www.youtube.com/playlist?list=PLQpeDZt0_xQfTQPvjsT1ub-qVPXJ6fVy0">YouTube</a>, where they can be a continuing resource for new GHC developers and intermediate Haskellers who want to learn more about how GHC compiles their code.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://haskell.foundation/events/2023-ghc-development-workshop.html" target="_blank">>> Event Site</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Organizers</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/fm.png" alt="Farhad Mehta">
+      </div>
+      
+      <div>
+        <div class="font-medium">Farhad Mehta</div>
+        <a class="block" href="mailto:farhad.mehta@ost.ch">farhad.mehta@ost.ch</a>
+      </div>
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="ghc-api">GHC API Stability Initiative</h2>
+    <p>To decrease the cost of maintaining Haskell tools, the Haskell Foundation is leading the development of a stable API to GHC by facilitating conversations between tooling developers and GHC maintainers.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://discourse.haskell.org/t/charting-a-course-toward-a-stable-api-for-ghc/7646" target="_blank">>> Project Announcement</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">GHC API Project Coordinator</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/ak.png" alt="Alexis King">
+      </div>
+      
+      <div>
+        <div class="font-medium">Alexis King</div>
+        <a class="block" href="mailto:alexis@haskell.foundation">alexis@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="ghc-nightlies">Nightly GHC Releases in GHCUp</h2>
+    <p>The Haskell Foundation coordinated a process of making nightly builds of the latest development version of GHC conveniently available in GHCUp, making it much easier for the GHC team to gather feedback, especially from closed-source applications. With nightly builds available, projects can schedule a regular CI job that checks whether recent changes with the compiler are still compatible with the codebase, allowing developers to notify the GHC team much earlier in a development cycle. Additionally, it is now much easier for the GHC team to seek feedback regarding changes to the compiler. An <a href="https://github.com/jappeace/haskell-nightly">example repository</a> has been created by the HF’s Stability Working Group to demonstrate the use of nightlies with scheduled jobs on CI.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://www.haskell.org/ghcup/guide/#nightlies" target="_blank">>> Usage Instructions</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/jo.png" alt="Julian Ospald">
+      </div>
+      
+      <div>
+        <div class="font-medium">Julian Ospald</div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/mp.png" alt="Matthew Pickering">
+      </div>
+      
+      <div>
+        <div class="font-medium">Matthew Pickering</div>
+        
+      </div>
+    </div>
+    
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="ghc-priorities-feedback">GHC Medium-Term Priority Feedback</h2>
+    <p>The Haskell Foundation assisted the GHC developers with getting feedback about short- to medium-term development priorities through a deliberative process, resulting in a list of priorities. The Haskell Foundation took care of contacting the users, clarifying their answers, sorting them by topic, and summarizing and analyzing the results. The HF then worked closely with the leadership of the GHC project to produce a report detailing their plans.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://discourse.haskell.org/t/ghc-medium-term-priorities/5600" target="_blank">>> Project Report</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leader</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="haskell-ci-group">The Haskell CI Group</h2>
+    <p>The Haskell CI group meets monthly to discuss the effective use of CI with Haskell. It is a forum in which professionals can share experiences, ask each other for advice, and produce materials for the community on best practices and useful techniques.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskellfoundation/haskell-ci-group" target="_blank">>> Group Repository</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leader</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/project-leads/br.png" alt="Bryan Richter">
+      </div>
+      
+      <div>
+        <div class="font-medium">Bryan Richter</div>
+        <a class="block" href="mailto:bryan@haskell.foundation">bryan@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="language-extension-lifetime">Language Extension Lifecycle Framework</h2>
+    <p>Haskell language extensions are the mechanism by which language research and innovation are made optional. However, it is not always easy to see which extensions are expected to change and develop, and which are finished. The Haskell Foundation’s <a href="https://github.com/haskellfoundation/stability">Stability Working Group</a> is working on a simple, understandable classification that allows teams to make informed decisions about the tradeoffs between stability and innovation and to have their stability policy reflected in compiler warnings.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/ghc-proposals/ghc-proposals/pull/601" target="_blank">>> GHC Proposal</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/dtc.png" alt="David Thrane Christiansen">
+      </div>
+      
+      <div>
+        <div class="font-medium">David Thrane Christiansen</div>
+        <a class="block" href="mailto:david@haskell.foundation">david@haskell.foundation</a>
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/board-members/no-image.png" alt="Trevis Elser">
+      </div>
+      
+      <div>
+        <div class="font-medium">Trevis Elser</div>
+        <a class="block" href="mailto:trevis@flipstone.com">trevis@flipstone.com</a>
+      </div>
+    </div>
+    
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/board-members/cd.png" alt="Chris Dornan">
+      </div>
+      
+      <div>
+        <div class="font-medium">Chris Dornan</div>
+        
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+      
+      <div class="bg-gray-100 px-6 sm:px-12 py-12">
+  <div class="space-y-4">
+    <h2 class="font-normal text-2xl md:text-4xl leading-tight" id="text-utf8-migration">Text-UTF8 Migration</h2>
+    <p>The UTF-8 character set encoding is the industry standard. Haskell Foundation drove the effort behind the migration of the core text libraries to use UTF-8 as a default. This will have a positive effect on text performance of many Haskell programs.</p>
+    <div class="text-sm sm:text-base">
+      <a class="arrow-link" href="https://github.com/haskell/text" target="_blank">>> https://github.com/haskell/text</a>
+    </div>
+    <div class="uppercase font-medium text-gray-500 pt-4">Project Leaders</div>
+  </div>
+  <div class="divide-y-2 divide-gray-200">
+    <div class="flex items-center py-4 space-x-6">
+      
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/board-members/al.png" alt="Andrew Lelechenko">
+      </div>
+      
+      <div>
+        <div class="font-medium">Andrew Lelechenko</div>
+        <a class="block" href="mailto:andrew.lelechenko@gmail.com">andrew.lelechenko@gmail.com</a>
+      </div>
+      
+    </div>
+    
+    <div class="flex items-center py-4 space-x-6">
+      
+      <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+        <img class="h-full w-full object-cover" src="../assets/images/exec-team/ep.png" alt="Emily Pillmore">
+      </div>
+      
+      <div>
+        <div class="font-medium">Emily Pillmore</div>
+        <a class="block" href="mailto:emily@haskell.foundation">emily@haskell.foundation</a>
+      </div>
+    </div>
+    
+    
+  </div>
+</div>
+
+      
+    </div>
+    
+
+  </div>
+</div>
+
+    </div>
+
+    <div class="max-w-screen-xl mx-auto text-center sm:px-12 lg:px-16 mt-32">
+  <div class="font-bold">SPONSORS</div>
+
+  <div class="mt-16">
+    <div class="font-bold">Gold</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://iohk.io/" target="_blank" class="block w-48 m-4"><img alt="IOHK" src="../assets/images/sponsors/iohk/iohk-683.png" width="683" height="200" srcset="../assets/images/sponsors/iohk/iohk-200.png 200w, ../assets/images/sponsors/iohk/iohk-400.png 400w, ../assets/images/sponsors/iohk/iohk-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://juspay.in" target="_blank" class="block w-48 m-4"><img alt="Juspay" src="../assets/images/sponsors/juspay/juspay-683.png" width="683" height="148" srcset="../assets/images/sponsors/juspay/juspay-200.png 200w, ../assets/images/sponsors/juspay/juspay-400.png 400w, ../assets/images/sponsors/juspay/juspay-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://mercury.com/" target="_blank" class="block w-48 m-4"><img alt="Mercury" src="../assets/images/sponsors/mercury/mercury-683.png" width="683" height="200" srcset="../assets/images/sponsors/mercury/mercury-200.png 200w, ../assets/images/sponsors/mercury/mercury-400.png 400w, ../assets/images/sponsors/mercury/mercury-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://www.sc.com/en/" target="_blank" class="block w-48 m-4"><img alt="Standard Chartered" src="../assets/images/sponsors/standard-chartered/scb-683.png" width="683" height="359" srcset="../assets/images/sponsors/standard-chartered/scb-200.png 200w, ../assets/images/sponsors/standard-chartered/scb-400.png 400w, ../assets/images/sponsors/standard-chartered/scb-683.png 683w" sizes="12rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Silver</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://obsidian.systems/" target="_blank" class="block w-36 m-4"><img alt="Obsidian Systems" src="../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png" width="683" height="200" srcset="../assets/images/sponsors/obsidian-systems/obsidian-systems-200.png 200w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-400.png 400w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://tweag.io/" target="_blank" class="block w-36 m-4"><img alt="Tweag" src="../assets/images/sponsors/tweag/tweag-683.png" width="683" height="200" srcset="../assets/images/sponsors/tweag/tweag-200.png 200w, ../assets/images/sponsors/tweag/tweag-400.png 400w, ../assets/images/sponsors/tweag/tweag-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://well-typed.com/" target="_blank" class="block w-36 m-4"><img alt="Well-Typed" src="../assets/images/sponsors/well-typed/well-typed-683.png" width="683" height="200" srcset="../assets/images/sponsors/well-typed/well-typed-200.png 200w, ../assets/images/sponsors/well-typed/well-typed-400.png 400w, ../assets/images/sponsors/well-typed/well-typed-683.png 683w" sizes="9rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Bronze</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://www.channable.com/" target="_blank" class="block w-24 m-4"><img alt="Channable" src="../assets/images/sponsors/channable/channable-683.png" width="683" height="174" srcset="../assets/images/sponsors/channable/channable-200.png 200w, ../assets/images/sponsors/channable/channable-400.png 400w, ../assets/images/sponsors/channable/channable-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://www.digitalocean.com" target="_blank" class="block w-24 m-4"><img alt="DigitalOcean" src="../assets/images/sponsors/digital-ocean/DO-logo-683.png" width="683" height="683" srcset="../assets/images/sponsors/digital-ocean/DO-logo-200.png 200w, ../assets/images/sponsors/digital-ocean/DO-logo-400.png 400w, ../assets/images/sponsors/digital-ocean/DO-logo-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://opensource.google/" target="_blank" class="block w-24 m-4"><img alt="Google" src="../assets/images/sponsors/google/google-683.png" width="683" height="223" srcset="../assets/images/sponsors/google/google-200.png 200w, ../assets/images/sponsors/google/google-400.png 400w, ../assets/images/sponsors/google/google-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://qbaylogic.com/" target="_blank" class="block w-24 m-4"><img alt="QBayLogic" src="../assets/images/sponsors/qbaylogic/qbaylogic-683.png" width="683" height="108" srcset="../assets/images/sponsors/qbaylogic/qbaylogic-200.png 200w, ../assets/images/sponsors/qbaylogic/qbaylogic-400.png 400w, ../assets/images/sponsors/qbaylogic/qbaylogic-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://tripshot.com/" target="_blank" class="block w-24 m-4"><img alt="TripShot" src="../assets/images/sponsors/tripshot/tripshot-683.png" width="683" height="160" srcset="../assets/images/sponsors/tripshot/tripshot-200.png 200w, ../assets/images/sponsors/tripshot/tripshot-400.png 400w, ../assets/images/sponsors/tripshot/tripshot-683.png 683w" sizes="6rem"></a>
+    
+  </div>
+</div>
+
+<div class="mt-20 bg-gray-800 w-full py-20">
+  <div class="max-w-screen-xl mx-auto text-gray-300 text-lg px-6 lg:px-16">
+
+    <div class="flex flex-col space-y-8 text-center lg:flex-row lg:space-y-0">
+      <div class="lg:flex space-y-4 lg:gap-2 lg:flex-grow lg:space-y-0">
+        <div class="font-medium mt-1">To learn more about the Haskell Foundation </div>
+        <div class="ml-2">
+          <a href="../contact" class="arrow-link light">>> contact us</a>
+        </div>
+      </div>
+
+      <!-- Icon links need an accessible name and enough contrast on the dark footer. -->
+      <div class="flex space-x-4">
+        <a href="https://twitter.com/haskellfound" target="_blank" aria-label="Twitter" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-twitter" aria-hidden="true"></span></a>
+        <a href="https://www.linkedin.com/company/haskell-foundation-inc" target="_blank" aria-label="LinkedIn" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-linkedin-in" aria-hidden="true"></span></a>
+        <a href="https://discourse.haskell.org/c/haskell-foundation" target="_blank" aria-label="Discourse" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-discourse" aria-hidden="true"></span></a>
+        <a rel="me" href="https://mastodon.social/@haskell_foundation" target="_blank" aria-label="Mastodon" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-mastodon" aria-hidden="true"></span></a>
+        <a href="https://www.youtube.com/@HaskellFoundation" target="_blank" aria-label="YouTube" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-youtube" aria-hidden="true"></span></a>
+        <a href="https://github.com/haskellfoundation" target="_blank" aria-label="GitHub" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-github" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <div class="flex flex-row">
+      <div class="mt-16 flex flex-col text-center flex-grow lg:flex-row lg:space-x-8 lg:space-y-0">
+        <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" class="h-8 w-auto" alt="Logo of the Haskell Foundation" />
+        <div class="font-medium">2026 © Haskell Foundation, <a class="text-brand-200 hover:text-white" href="https://github.com/haskellfoundation/haskellfoundation.github.io">submit website bug reports and fixes on GitHub</a></div>
+      </div>
+
+      <div class="text-sm mt-6 flex ml-8 flex-col justify-items-start text-left">
+        <div>Haskell Foundation, Inc.</div>
+        <div>2093 Philadelphia Pike #8119</div>
+        <div>Claymont, DE 19703</div>
+        <div>USA</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+
+</body>
+
+</html>

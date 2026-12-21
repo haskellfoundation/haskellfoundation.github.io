@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+  <link rel="mask-icon" href="../assets/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- other -->
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" data-ssr name="viewport">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Maven+Pro:wght@400;500;700&family=Playfair+Display:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/all.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/regular.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/brands.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="alternate" type="application/rss+xml" href="https://feeds.buzzsprout.com/1817535.rss">
+  <script src="../assets/js/main.js" defer></script>
+  <!-- from https://stackoverflow.com/questions/33986976/how-can-i-remove-a-buggy-service-worker-or-implement-a-kill-switch/62154131#62154131
+        attempt to fix: https://github.com/haskellfoundation/haskellfoundation.github.io/issues/70
+  -->
+  <script>
+    if (navigator && navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration('/').then(function(registration) {
+        if (registration) {
+          registration.update();
+          registration.unregister();
+        }
+      });
+    }
+  </script>
+
+  <!-- metadata -->
+  <title>Executive Director</title>
+  <meta property="og:title" content="Executive Director">
+  
+  <meta property="og:description" content="The Haskell Foundation (HF) is an independent, non-profit organization dedicated to broadening the adoption of Haskell, by supporting its ecosystem of tools, libraries, education, and research. More information about HF can be found on the web at haskell.foundation.
+">
+  
+
+</head>
+
+<body class="relative">
+
+  <!-- This is the mobile fly-out menu - outside document flow. -->
+  <div id="nav-backdrop" class="fixed z-10 inset-0 hidden"></div>
+
+<div id="mobile-nav" class="fixed z-20 top-0 right-0 w-full sm:w-1/2 max-h-full overflow-auto hidden rounded-b shadow-lg bg-white px-4">
+
+  <div class="pt-6 flex justify-between">
+
+    <div>
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="68" height="52" alt="Logo of the Haskell Foundation" />
+      <div class="text-sm mt-2 text-gray-500">The Haskell Foundation</div>
+    </div>
+
+    <div class>
+      <button id="mobile-nav-close" type="button" class="inline-flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+    <a href="../" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Home</a>
+
+    <div class="block py-3 border-t border-gray-300 text-lg font-medium text-gray-500">About</div>
+    <a href="../who-we-are" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Board of Directors</a>
+    <a href="../technical-leadership" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Technical Leadership</a>
+    <a href="../contact" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Contact</a>
+    <a href="../vision" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Vision</a>
+    <a href="../careers" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Careers</a>
+    <a href="../who-we-are/past-boards" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Past People</a>
+
+    <a href="../podcast" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Podcast</a>
+
+    <a href="../projects" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Projects</a>
+
+    <a href="../partnerships" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Partnerships</a>
+
+    <a href="../donations" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Sponsorship</a>
+
+    <div class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium text-gray-500">News and Info</div>
+    <a href="../news" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">News</a>
+    <a href="../events" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Events</a>
+    <a href="../news/press" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Press</a>
+    <a href="../reports" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Reports</a>
+    <a href="../resources" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Resources</a>
+    <a href="../faq" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">FAQ</a>
+
+    <a href="https://donorbox.org/donation-button-52?" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Donate</a>
+
+  </div>
+
+</div>
+
+
+  <!-- Document flow begins here -->
+  <div class="min-h-screen flex flex-col">
+    <div>
+      <nav class="max-w-screen-xl mx-auto px-4 pt-6 sm:pt-12 sm:px-6 flex items-center justify-between justify-self-stretch">
+
+  <div>
+    <a href="../">
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" alt="The Haskell Foundation homepage" />
+      <div class="text-sm mt-2 text-gray-500"></div>
+    </a>
+  </div>
+
+  <nav class="hidden lg:block">
+    <ul class="flex space-x-8 xl:space-x-12">
+
+
+      <li class="relative">
+        <a href="../who-we-are" id="who-we-are-nav-item">About</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="who-we-are-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are">
+            Board of Directors
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../technical-leadership">
+            Technical Leadership
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../contact">Contact</a>
+
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../vision">Vision</a>
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../careers">Careers</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are/past-boards">
+            Past People
+          </a>
+        </div>
+
+      </li>
+
+      <li class="relative">
+        <a href="../podcast">Podcast</a>
+      </li>
+
+      <li class="relative">
+        <a href="../projects">Projects</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../partnerships">Partnerships</a>
+      </li>
+
+      <li class="relative">
+        <a href="../donations">Sponsorship</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../news" id="news-nav-item">News and Info</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="news-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news">
+            News
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../events">
+            Events
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news/press">
+            Press
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../reports">Reports</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../resources">Resources</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../faq">FAQ</a>
+        </div>
+
+      </li>
+
+
+      <li class="relative">
+          <a class="dbox-donation-page-button bg-brand-700" href="https://donorbox.org/donation-button-52?" style="color: rgb(255, 255, 255); text-decoration: none; font-family: Verdana, sans-serif; display: flex; gap: 8px; width: fit-content; font-size: 16px; border-radius: 5px; line-height: 24px; padding: 8px 24px;"><img src="https://donorbox.org/images/white_logo.svg">Donate</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="absolute right-0 lg:hidden self-start">
+    <button id="mobile-nav-open" type="button" class="mr-4 flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none" aria-label="Main menu" aria-haspopup="true">
+      <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+</nav>
+
+    </div>
+
+    <div class="flex-grow">
+      <div class="max-w-screen-xl mx-auto">
+  <div class="xl:max-w-screen-xl mx-auto md:px-12 lg:px-16 py-16 md:py-24">
+    <div class="bg-gray-800 shadow-sm px-6 sm:px-12 lg:px-16 py-16 md:py-20">
+      <h2 class="text-gray-50 font-normal text-3xl md:text-4xl leading-tight text-center">Executive Director</h2>
+      <p class="mt-10 lg:text-xl text-gray-300 text-center">
+        The Haskell Foundation seeks a new Executive Director.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-screen-xl mx-auto">
+  <div class="px-4 sm:px-8 md:px-12 lg:px-16">
+    <div class="mx-auto prose md:prose-lg">
+      <div class="max-w-screen-xl mx-auto grid gap-8 lg:grid-cols-2 md:px-12 bg-gray-100">
+          <div class="text-lg"> <strong>Posted:</strong> 2023-08-31 </div>
+          <div class="text-lg"> <strong>Status:</strong> Closed </div>
+      </div>
+      <h2 id="about-the-haskell-foundation">About the Haskell Foundation</h2>
+<p>The Haskell Foundation (HF) is an independent, non-profit organization dedicated to broadening the adoption of Haskell, by supporting its ecosystem of tools, libraries, education, and research. More information about HF can be found on the web at <a href="https://haskell.foundation">haskell.foundation</a>.</p>
+<h2 id="the-role">The Role</h2>
+<p>The Haskell Foundation seeks a full-time Executive Director (ED) to lead, inspire, and develop the organization. The ED is responsible for furthering HF’s mission and vision and ensuring that resources are in place to accomplish its goals. The ED will seek out sponsorships, structure the organization, and recruit and channel the efforts of both volunteers and paid staff.</p>
+<p>Working with HF’s Board of Directors, the ED will articulate HF’s strategic priorities and direction. They will assess and evaluate strategies, hire teams, set budgets, forge alliances, and build partnerships to further the mission. </p>
+<p>The ED will play a crucial role in building the culture of HF around community service. HF will succeed if and only if it succeeds in unlocking the expertise and enthusiasm of volunteer members of the community. This will be a major goal for the ED, so that volunteers find HF to be a solid professional home with ample opportunities for recognition and professional growth. A successful ED will be adept at navigating among the community’s differing priorities and values.</p>
+<p>Finally, the ED will actively promote HF to build its financial reserves and goodwill. They will secure, budget, and allocate resources appropriately and hold themselves accountable for the financial health of the organization.</p>
+<p>There are many ways to be successful in this role, and many different kinds of people make sense. Very few people are good at every aspect already today, and part of the job of the ED is to compensate for any shortcomings by arranging support to round out the role. If you’re unsure about whether your background has adequately prepared you, <strong>please apply</strong> - the board will work with you to find a way to make you successful.</p>
+<h2 id="reporting-relationships">Reporting Relationships</h2>
+<p>The ED reports to the Board of Directors. All other members of staff and volunteers report directly or indirectly to the ED.</p>
+<h2 id="responsibilities">Responsibilities</h2>
+<p><strong>Organization Mission and Strategy:</strong> Works with the Board and staff to ensure that the mission is fulfilled. The ED will be responsible for:</p>
+<ul>
+<li>Implementation of volunteer programs that carry out the organization’s mission.</li>
+<li>Recruiting existing community projects to align with HF, and for assessing their ongoing adherence to HF standards.</li>
+<li>Enhancing HF’s image by being engaged with the community and by working closely with other professional and private organizations.</li>
+<li>Acting as the public face of HF through public presentations at Haskell-related events. </li>
+<li>Cultivating excellent relationships with the community and operating HF’s social media presence.</li>
+</ul>
+<p><strong>Organization Operations:</strong> Oversees and implements appropriate resources to ensure the effectiveness of the organization. The ED will be responsible for:</p>
+<ul>
+<li>Hiring and retention of competent, qualified staff and contractors as financial resources permit.</li>
+<li>Effective administration of HF’s operations.</li>
+<li>Signing all notes, agreements, and other instruments made and entered into and on behalf of the organization.</li>
+<li>Fiscal management that generally anticipates operating within the approved budget, ensures maximum resource utilization, and maintenance of the organization in a positive financial position.</li>
+</ul>
+<p><strong>Viability:</strong> Develops financial resources sufficient to ensure the sustainability of the organization. The ED will be responsible for:</p>
+<ul>
+<li>Fundraising and developing other revenues necessary to support HF’s mission.</li>
+<li>Identifying and cultivating corporate, institutional and individual sponsors.</li>
+</ul>
+<p><strong>Board Governance:</strong> Works with the Board to help it enact HF’s mission. The ED will be responsible for:</p>
+<ul>
+<li>Leading HF in a manner that supports the organization’s mission.</li>
+<li>Communicating effectively with the Board and providing, in a timely and accurate manner, all information necessary for the Board to function properly and to make informed judgements.</li>
+<li>Compliance with relevant state and federal laws, regulations and with standard accounting procedures.</li>
+<li>Working with individual Board members and subcommittees as directed by the Board.</li>
+<li>Informing the Board regularly of internal organization matters, including relevant staffing, funding and program success and priorities.</li>
+<li>Fiscal integrity of HF, ensure that the Board is able to monitor the financial condition of HF. This means preparing budgets and financial statements which accurately reflect the financial condition of the organization and are kept up to date.</li>
+</ul>
+<h2 id="salary-and-employment">Salary and Employment</h2>
+<p>The ED can live anywhere in the world – remote working is the standard within HF. Collaborators and partners work in many time zones, and so flexibility around scheduling is important. The ED should also expect several trips to conferences and other events annually.</p>
+<p>The ED must be eligible under USA law and the law in their jurisdiction to perform work (as an employee or as a contractor) for a non-profit organization incorporated in the USA.</p>
+<p>Salary will be commensurate with the experience and qualities of the candidate, and will also reflect the Foundation’s status as a non-profit organization funded by donations.</p>
+<h2 id="key-credentials-and-personal-qualities">Key Credentials and Personal Qualities</h2>
+<p>Candidates are encouraged to apply with the expectation that the Board will assist and coach in areas of personal development tailored to the successful candidate’s needs.</p>
+<p><strong>Essential attributes:</strong></p>
+<ul>
+<li>Self-starter, with strong motivational and staff leadership abilities.</li>
+<li>Demonstrated technical expertise, via industrial experience and/or an advanced degree in CS, math or a related technical field.</li>
+<li>Exceptional people skills, encompassing the ability to form genuinely trusting and respectful relationships, with both individuals and organizations, communicating in person, in video calls, by email, and other means.</li>
+<li>Willingness to execute fundraising plans and strategies that generate significant results.</li>
+<li>Commitment to results; “can-do” mindset with emphasis on accountability.</li>
+<li>Integrity and impeccable work ethic.</li>
+</ul>
+<p><strong>Desirable Attributes:</strong></p>
+<ul>
+<li>Experience in development and organizational leadership in a non-profit or business setting.</li>
+<li>Experience in writing persuasive materials including successful appeals, proposals, presentations, stewardship materials, and other collateral.</li>
+<li>Knowledge of the Haskell community and its dynamics</li>
+</ul>
+<p>HF celebrates diversity and inclusion, and does not discriminate on an individual’s identity characteristics. Under-represented minorities are especially encouraged to apply.</p>
+<h2 id="application-process">Application Process</h2>
+<p>Interested candidates should submit a resume and thoughtful cover letter outlining how their skills and experience meet the qualifications of the position, and their vision for the Foundation.</p>
+<p>Send to <a href="mailto:careers@haskell.foundation">careers@haskell.foundation</a>. If you have any questions about the position, feel free to email <a href="mailto:chair@haskell.foundation">chair@haskell.foundation</a>.</p>
+<p>All applications received by September 29, 2023, will get full consideration, although we will continue to accept applications until the position is filled.</p>
+    </div>
+  </div>
+</div>
+
+    </div>
+
+    <div class="max-w-screen-xl mx-auto text-center sm:px-12 lg:px-16 mt-32">
+  <div class="font-bold">SPONSORS</div>
+
+  <div class="mt-16">
+    <div class="font-bold">Gold</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://iohk.io/" target="_blank" class="block w-48 m-4"><img alt="IOHK" src="../assets/images/sponsors/iohk/iohk-683.png" width="683" height="200" srcset="../assets/images/sponsors/iohk/iohk-200.png 200w, ../assets/images/sponsors/iohk/iohk-400.png 400w, ../assets/images/sponsors/iohk/iohk-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://juspay.in" target="_blank" class="block w-48 m-4"><img alt="Juspay" src="../assets/images/sponsors/juspay/juspay-683.png" width="683" height="148" srcset="../assets/images/sponsors/juspay/juspay-200.png 200w, ../assets/images/sponsors/juspay/juspay-400.png 400w, ../assets/images/sponsors/juspay/juspay-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://mercury.com/" target="_blank" class="block w-48 m-4"><img alt="Mercury" src="../assets/images/sponsors/mercury/mercury-683.png" width="683" height="200" srcset="../assets/images/sponsors/mercury/mercury-200.png 200w, ../assets/images/sponsors/mercury/mercury-400.png 400w, ../assets/images/sponsors/mercury/mercury-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://www.sc.com/en/" target="_blank" class="block w-48 m-4"><img alt="Standard Chartered" src="../assets/images/sponsors/standard-chartered/scb-683.png" width="683" height="359" srcset="../assets/images/sponsors/standard-chartered/scb-200.png 200w, ../assets/images/sponsors/standard-chartered/scb-400.png 400w, ../assets/images/sponsors/standard-chartered/scb-683.png 683w" sizes="12rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Silver</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://obsidian.systems/" target="_blank" class="block w-36 m-4"><img alt="Obsidian Systems" src="../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png" width="683" height="200" srcset="../assets/images/sponsors/obsidian-systems/obsidian-systems-200.png 200w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-400.png 400w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://tweag.io/" target="_blank" class="block w-36 m-4"><img alt="Tweag" src="../assets/images/sponsors/tweag/tweag-683.png" width="683" height="200" srcset="../assets/images/sponsors/tweag/tweag-200.png 200w, ../assets/images/sponsors/tweag/tweag-400.png 400w, ../assets/images/sponsors/tweag/tweag-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://well-typed.com/" target="_blank" class="block w-36 m-4"><img alt="Well-Typed" src="../assets/images/sponsors/well-typed/well-typed-683.png" width="683" height="200" srcset="../assets/images/sponsors/well-typed/well-typed-200.png 200w, ../assets/images/sponsors/well-typed/well-typed-400.png 400w, ../assets/images/sponsors/well-typed/well-typed-683.png 683w" sizes="9rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Bronze</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://www.channable.com/" target="_blank" class="block w-24 m-4"><img alt="Channable" src="../assets/images/sponsors/channable/channable-683.png" width="683" height="174" srcset="../assets/images/sponsors/channable/channable-200.png 200w, ../assets/images/sponsors/channable/channable-400.png 400w, ../assets/images/sponsors/channable/channable-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://www.digitalocean.com" target="_blank" class="block w-24 m-4"><img alt="DigitalOcean" src="../assets/images/sponsors/digital-ocean/DO-logo-683.png" width="683" height="683" srcset="../assets/images/sponsors/digital-ocean/DO-logo-200.png 200w, ../assets/images/sponsors/digital-ocean/DO-logo-400.png 400w, ../assets/images/sponsors/digital-ocean/DO-logo-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://opensource.google/" target="_blank" class="block w-24 m-4"><img alt="Google" src="../assets/images/sponsors/google/google-683.png" width="683" height="223" srcset="../assets/images/sponsors/google/google-200.png 200w, ../assets/images/sponsors/google/google-400.png 400w, ../assets/images/sponsors/google/google-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://qbaylogic.com/" target="_blank" class="block w-24 m-4"><img alt="QBayLogic" src="../assets/images/sponsors/qbaylogic/qbaylogic-683.png" width="683" height="108" srcset="../assets/images/sponsors/qbaylogic/qbaylogic-200.png 200w, ../assets/images/sponsors/qbaylogic/qbaylogic-400.png 400w, ../assets/images/sponsors/qbaylogic/qbaylogic-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://tripshot.com/" target="_blank" class="block w-24 m-4"><img alt="TripShot" src="../assets/images/sponsors/tripshot/tripshot-683.png" width="683" height="160" srcset="../assets/images/sponsors/tripshot/tripshot-200.png 200w, ../assets/images/sponsors/tripshot/tripshot-400.png 400w, ../assets/images/sponsors/tripshot/tripshot-683.png 683w" sizes="6rem"></a>
+    
+  </div>
+</div>
+
+<div class="mt-20 bg-gray-800 w-full py-20">
+  <div class="max-w-screen-xl mx-auto text-gray-300 text-lg px-6 lg:px-16">
+
+    <div class="flex flex-col space-y-8 text-center lg:flex-row lg:space-y-0">
+      <div class="lg:flex space-y-4 lg:gap-2 lg:flex-grow lg:space-y-0">
+        <div class="font-medium mt-1">To learn more about the Haskell Foundation </div>
+        <div class="ml-2">
+          <a href="../contact" class="arrow-link light">>> contact us</a>
+        </div>
+      </div>
+
+      <!-- Icon links need an accessible name and enough contrast on the dark footer. -->
+      <div class="flex space-x-4">
+        <a href="https://twitter.com/haskellfound" target="_blank" aria-label="Twitter" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-twitter" aria-hidden="true"></span></a>
+        <a href="https://www.linkedin.com/company/haskell-foundation-inc" target="_blank" aria-label="LinkedIn" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-linkedin-in" aria-hidden="true"></span></a>
+        <a href="https://discourse.haskell.org/c/haskell-foundation" target="_blank" aria-label="Discourse" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-discourse" aria-hidden="true"></span></a>
+        <a rel="me" href="https://mastodon.social/@haskell_foundation" target="_blank" aria-label="Mastodon" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-mastodon" aria-hidden="true"></span></a>
+        <a href="https://www.youtube.com/@HaskellFoundation" target="_blank" aria-label="YouTube" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-youtube" aria-hidden="true"></span></a>
+        <a href="https://github.com/haskellfoundation" target="_blank" aria-label="GitHub" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-github" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <div class="flex flex-row">
+      <div class="mt-16 flex flex-col text-center flex-grow lg:flex-row lg:space-x-8 lg:space-y-0">
+        <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" class="h-8 w-auto" alt="Logo of the Haskell Foundation" />
+        <div class="font-medium">2026 © Haskell Foundation, <a class="text-brand-200 hover:text-white" href="https://github.com/haskellfoundation/haskellfoundation.github.io">submit website bug reports and fixes on GitHub</a></div>
+      </div>
+
+      <div class="text-sm mt-6 flex ml-8 flex-col justify-items-start text-left">
+        <div>Haskell Foundation, Inc.</div>
+        <div>2093 Philadelphia Pike #8119</div>
+        <div>Claymont, DE 19703</div>
+        <div>USA</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+  <link rel="mask-icon" href="../assets/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- other -->
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" data-ssr name="viewport">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Maven+Pro:wght@400;500;700&family=Playfair+Display:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/all.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/regular.css" rel="stylesheet">
+  <link href="../assets/fontawesome-free-5.15.2-web/css/brands.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="alternate" type="application/rss+xml" href="https://feeds.buzzsprout.com/1817535.rss">
+  <script src="../assets/js/main.js" defer></script>
+  <!-- from https://stackoverflow.com/questions/33986976/how-can-i-remove-a-buggy-service-worker-or-implement-a-kill-switch/62154131#62154131
+        attempt to fix: https://github.com/haskellfoundation/haskellfoundation.github.io/issues/70
+  -->
+  <script>
+    if (navigator && navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration('/').then(function(registration) {
+        if (registration) {
+          registration.update();
+          registration.unregister();
+        }
+      });
+    }
+  </script>
+
+  <!-- metadata -->
+  <title>Technical Leadership Committee</title>
+  <meta property="og:title" content="Technical Leadership Committee">
+  
+
+</head>
+
+<body class="relative">
+
+  <!-- This is the mobile fly-out menu - outside document flow. -->
+  <div id="nav-backdrop" class="fixed z-10 inset-0 hidden"></div>
+
+<div id="mobile-nav" class="fixed z-20 top-0 right-0 w-full sm:w-1/2 max-h-full overflow-auto hidden rounded-b shadow-lg bg-white px-4">
+
+  <div class="pt-6 flex justify-between">
+
+    <div>
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="68" height="52" alt="Logo of the Haskell Foundation" />
+      <div class="text-sm mt-2 text-gray-500">The Haskell Foundation</div>
+    </div>
+
+    <div class>
+      <button id="mobile-nav-close" type="button" class="inline-flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+    <a href="../" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Home</a>
+
+    <div class="block py-3 border-t border-gray-300 text-lg font-medium text-gray-500">About</div>
+    <a href="../who-we-are" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Board of Directors</a>
+    <a href="../technical-leadership" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Technical Leadership</a>
+    <a href="../contact" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Contact</a>
+    <a href="../vision" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Vision</a>
+    <a href="../careers" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Careers</a>
+    <a href="../who-we-are/past-boards" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Past People</a>
+
+    <a href="../podcast" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Podcast</a>
+
+    <a href="../projects" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Projects</a>
+
+    <a href="../partnerships" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Partnerships</a>
+
+    <a href="../donations" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Sponsorship</a>
+
+    <div class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium text-gray-500">News and Info</div>
+    <a href="../news" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">News</a>
+    <a href="../events" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Events</a>
+    <a href="../news/press" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Press</a>
+    <a href="../reports" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Reports</a>
+    <a href="../resources" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Resources</a>
+    <a href="../faq" class="block py-3 pl-6 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">FAQ</a>
+
+    <a href="https://donorbox.org/donation-button-52?" class="block py-3 border-t border-gray-300 hover:bg-gray-100 text-lg font-medium">Donate</a>
+
+  </div>
+
+</div>
+
+
+  <!-- Document flow begins here -->
+  <div class="min-h-screen flex flex-col">
+    <div>
+      <nav class="max-w-screen-xl mx-auto px-4 pt-6 sm:pt-12 sm:px-6 flex items-center justify-between justify-self-stretch">
+
+  <div>
+    <a href="../">
+      <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" alt="The Haskell Foundation homepage" />
+      <div class="text-sm mt-2 text-gray-500"></div>
+    </a>
+  </div>
+
+  <nav class="hidden lg:block">
+    <ul class="flex space-x-8 xl:space-x-12">
+
+
+      <li class="relative">
+        <a href="../who-we-are" id="who-we-are-nav-item">About</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="who-we-are-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are">
+            Board of Directors
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../technical-leadership">
+            Technical Leadership
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../contact">Contact</a>
+
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../vision">Vision</a>
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../careers">Careers</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../who-we-are/past-boards">
+            Past People
+          </a>
+        </div>
+
+      </li>
+
+      <li class="relative">
+        <a href="../podcast">Podcast</a>
+      </li>
+
+      <li class="relative">
+        <a href="../projects">Projects</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../partnerships">Partnerships</a>
+      </li>
+
+      <li class="relative">
+        <a href="../donations">Sponsorship</a>
+
+      </li>
+
+      <li class="relative">
+        <a href="../news" id="news-nav-item">News and Info</a>
+
+        <div class="pt-2 absolute top-full w-44 bg-white shadow-md z-10 hidden" id="news-nav-item-menu">
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news">
+            News
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../events">
+            Events
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../news/press">
+            Press
+          </a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../reports">Reports</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../resources">Resources</a>
+
+          <a class="block p-4 border-t-2 hover:bg-gray-50 cursor-pointer" href="../faq">FAQ</a>
+        </div>
+
+      </li>
+
+
+      <li class="relative">
+          <a class="dbox-donation-page-button bg-brand-700" href="https://donorbox.org/donation-button-52?" style="color: rgb(255, 255, 255); text-decoration: none; font-family: Verdana, sans-serif; display: flex; gap: 8px; width: fit-content; font-size: 16px; border-radius: 5px; line-height: 24px; padding: 8px 24px;"><img src="https://donorbox.org/images/white_logo.svg">Donate</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="absolute right-0 lg:hidden self-start">
+    <button id="mobile-nav-open" type="button" class="mr-4 flex items-center justify-center p-2 rounded text-brand-800 shadow-lg focus:outline-none" aria-label="Main menu" aria-haspopup="true">
+      <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+</nav>
+
+    </div>
+
+    <div class="flex-grow">
+      <div class="max-w-screen-xl mx-auto py-16 md:py-24">
+  <div class="sm:px-6 lg:px-16">
+  <div class="relative">
+    <div class="absolute top-0 left-0 border-t border-l border-brand-50 h-10 md:h-20 w-10 md:w-20">
+      <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-100 h-10 md:h-20 w-10 md:w-20">
+        <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-200 h-10 md:h-20 w-10 md:w-20">
+          <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-300 h-10 md:h-20 w-10 md:w-20">
+            <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-400 h-10 md:h-20 w-10 md:w-20">
+              <div class="absolute top-1 md:top-2 left-1 md:left-2 border-t border-l border-brand-500 h-10 md:h-20 w-10 md:w-20"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute top-0 right-0 border-t border-r border-brand-50 h-10 md:h-20 w-10 md:w-20">
+      <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-100 h-10 md:h-20 w-10 md:w-20">
+        <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-200 h-10 md:h-20 w-10 md:w-20">
+          <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-300 h-10 md:h-20 w-10 md:w-20">
+            <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-400 h-10 md:h-20 w-10 md:w-20">
+              <div class="absolute top-1 md:top-2 right-1 md:right-2 border-t border-r border-brand-500 h-10 md:h-20 w-10 md:w-20"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="text-center pt-12 md:pt-20 px-12 sm:px-16 md:px-24 lg:px-36 ">
+    <h1 class="text-2xl sm:text-4xl md:text-5xl">Technical Leadership Committee</h1>
+  </div>
+
+  <div class="mt-16 md:mt-24">
+    <div class="xl:max-w-screen-xl mx-auto md:px-12 lg:px-16">
+      <div class="bg-gray-800 shadow-sm px-6 sm:px-12 lg:px-16 py-12 md:py-16">
+        <div class="max-w-3xl mx-auto space-y-4 lg:text-xl text-gray-300">
+          <p class="text-gray-300">
+            The Technical Leadership Committee is the body behind the Haskell Foundation’s technical vision. The committee is responsible for expressing a technical vision for the Haskell community and allocating the Haskell Foundation’s resources towards achieving this vision.
+
+          </p>
+        </div>
+        <div class="max-w-3xl mx-auto mt-8 space-y-2 text-gray-400">
+          <p class="text-gray-400">
+            If you wish to contact the Technical Leadership Committee, you may do so via <a href="mailto:technical-leadership@haskell.foundation">technical-leadership@haskell.foundation</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-12 lg:px-16 py-16 md:py-24">
+    <h2 class="font-normal text-3xl md:text-4xl text-center">Committee Members</h2>
+    <div class="mt-10 md:mt-12 lg:mt-16 xl:mt-20 grid gap-8 md:grid-cols-2">
+      
+      <div class="border border-gray-300 rounded py-8 px-6 sm:px-12 md:px-6 lg:px-12 space-y-6">
+    <div class="sm:flex md:block xl:flex items-center">
+        <img class="h-32 w-32 shrink-0 mr-8 mb-6 sm:mb-0 md:mb-6 xl:mb-0 rounded-full object-cover" src="../assets/images/technical-leadership/julianospald.png" alt="Julian Ospald">
+        <div class>
+            <h3 class="text-xl font-semibold">Julian Ospald</h3>
+            
+            <div class="uppercase text-lg font-medium">Chair</div>
+            
+        </div>
+    </div>
+    <div>
+        <p>Julian started his open source journey as a Gentoo Linux developer, working with large teams of distributed volunteers. He picked up Haskell when a friend told him about this strange new language that would revolutionize all of software engineering. This spark turned into a mission to fix tooling around Haskell (e.g. GHCup) and contribute to the larger ecosystem. His professional journey has taken him across fintech startups (Capital Match), banks (Standard Chartered Bank) and software labs (IOG).</p>
+<p>Julian believes in open source, human collaboration and unix principles. He draws his passion from the beauty of the craft and the need to support and exercise good engineering.</p>
+    </div>
+</div>
+      
+      <div class="border border-gray-300 rounded py-8 px-6 sm:px-12 md:px-6 lg:px-12 space-y-6">
+    <div class="sm:flex md:block xl:flex items-center">
+        <img class="h-32 w-32 shrink-0 mr-8 mb-6 sm:mb-0 md:mb-6 xl:mb-0 rounded-full object-cover" src="../assets/images/board-members/simonmarlow.png" alt="Simon Marlow">
+        <div class>
+            <h3 class="text-xl font-semibold">Simon Marlow</h3>
+            
+            <div class="uppercase text-lg font-medium">Board Liaison</div>
+            
+        </div>
+    </div>
+    <div>
+        <p>Simon worked on GHC full time from about 1998 to 2013, and sporadically since then. He is the main author of the runtime system, the code generator, and various other parts of the compiler. He is the author of the O’Reilly book “Parallel and Concurrent Programming in Haskell”. In 2013 he moved to Facebook (now Meta) where he led the team that built the largest ever production Haskell deployment, Sigma, which was a platform for combating abuse on Facebook, Instagram and WhatsApp. While at Meta he also led the team that built Glean, a system for collecting and querying information about source code at scale; Glean is open-source and is still in use as a core part of Meta’s developer tooling infrastructure. He left Meta in February 2025 and nowadays he spends his time mostly riding his bike and hacking on things that he finds interesting.</p>
+    </div>
+</div>
+      
+      <div class="border border-gray-300 rounded py-8 px-6 sm:px-12 md:px-6 lg:px-12 space-y-6">
+    <div class="sm:flex md:block xl:flex items-center">
+        <img class="h-32 w-32 shrink-0 mr-8 mb-6 sm:mb-0 md:mb-6 xl:mb-0 rounded-full object-cover" src="../assets/images/technical-leadership/joshuamiller.png" alt="Joshua Miller">
+        <div class>
+            <h3 class="text-xl font-semibold">Joshua Miller</h3>
+            
+        </div>
+    </div>
+    <div>
+        <p>Josh has been using Haskell at H-E-B since 2018 to build resilient, long-lived systems for the supply chain. He is a firm believer in keeping software open and collaborative, and his desire to push Haskell in industry is evidenced by his ongoing open-source work (e.g. Arbiter). In addition to programming, Josh likes to play piano and produce his own music.</p>
+    </div>
+</div>
+      
+      <div class="border border-gray-300 rounded py-8 px-6 sm:px-12 md:px-6 lg:px-12 space-y-6">
+    <div class="sm:flex md:block xl:flex items-center">
+        <img class="h-32 w-32 shrink-0 mr-8 mb-6 sm:mb-0 md:mb-6 xl:mb-0 rounded-full object-cover" src="../assets/images/technical-leadership/rodrigomesquita.png" alt="Rodrigo Mesquita">
+        <div class>
+            <h3 class="text-xl font-semibold">Rodrigo Mesquita</h3>
+            
+        </div>
+    </div>
+    <div>
+        <p>Rodrigo is a compiler engineer working at Well-Typed on GHC, the Haskell Debugger, and other open-source core ecosystem tools full-time (besides more Haskell projects on his free time). Rodrigo is also passionate about teaching and academia and is currently an invited professor at FCUL in Lisbon; his work on the interaction of laziness and linearity was recently published at POPL, and he’s interested in doing research when time permits. In his additional free time, he is preparing to train for a triathlon.</p>
+    </div>
+</div>
+      
+    </div>
+  </div>
+
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-12 lg:px-16 py-16 md:py-24">
+    <h2 class="font-normal text-3xl md:text-4xl text-center">Projects</h2>
+    <p class="mt-10 lg:text-xl text-center">
+      Come back soon!
+    </p>
+  </div>
+
+  <div class="max-w-screen-xl mx-auto px-4 sm:px-12 lg:px-16 py-16 md:py-24">
+    <h2 id="Vision" class="font-normal text-3xl md:text-4xl text-center">Vision</h2>
+    <div class="mt-10 md:mt-12 lg:mt-16 sm:px-8 md:px-12">
+      <div class="mx-auto prose md:prose-lg">
+        <div class="mb-8 p-4 bg-gray-100 border border-gray-300 rounded text-sm">
+          <div class="font-semibold">Jump to section</div>
+          <ul>
+<li><a href="#a-vision-of-productivity" id="toc-a-vision-of-productivity">A vision of productivity</a>
+<ul>
+<li><a href="#iteration-speed" id="toc-iteration-speed">Iteration speed</a></li>
+<li><a href="#debugging-and-profiling" id="toc-debugging-and-profiling">Debugging and profiling</a></li>
+<li><a href="#onboarding-and-devx" id="toc-onboarding-and-devx">Onboarding and DevX</a></li>
+</ul></li>
+<li><a href="#a-vision-of-a-secure-and-trustworthy-ecosystem" id="toc-a-vision-of-a-secure-and-trustworthy-ecosystem">A vision of a secure and trustworthy ecosystem</a></li>
+<li><a href="#a-vision-of-stability" id="toc-a-vision-of-stability">A vision of stability</a></li>
+<li><a href="#a-vision-of-a-flourishing-open-source-ecosystem" id="toc-a-vision-of-a-flourishing-open-source-ecosystem">A vision of a flourishing open source ecosystem</a></li>
+</ul>
+        </div>
+        <p>We believe that Haskell is awesome and that it can provide unique value to
+everyone, because it sits at an interesting intersection between human
+craftsmanship and machine automation:</p>
+<ul>
+<li>It is good for humans to write by hand: Type safety, powerful abstractions
+and referential transparency have enabled engineers all over the world
+in startups and big tech to deliver and maintain complex systems.</li>
+<li>It is good for responsible AI workflows: review is a significant bottleneck in
+modern AI-workflows and Haskell’s strengths heavily favor the reviewer.
+Additionally, the ability to quickly design eDSLs and express constraints
+where it matters allows to set up strong guardrails for code generation,
+without losing flexibility.</li>
+</ul>
+<p>There may be better languages for formal verification or for vibecoding, but
+there’s no better language for “human in the loop”. Haskell is where we
+maintain control of our work, build institutional knowledge and ship responsibly.</p>
+<p>We’re driven to improve Haskell for everyone:</p>
+<ol type="1">
+<li>Beginners: the onboarding experience must be our benchmark for usability</li>
+<li>Experts: enabling advanced workflows and improving productivity</li>
+<li>Industry: focussing on stability and scaling</li>
+</ol>
+<h3 id="a-vision-of-productivity">A vision of productivity</h3>
+<p>Imagine Haskell had the iteration speed of golang, the debugging capabilities
+of C# and the onboarding experience of rust. And all that while providing
+stronger guarantees and better performance!</p>
+<h4 id="iteration-speed">Iteration speed</h4>
+<p>Modern workflows require fast iteration times: compilation, interactive repl,
+remote dependency caching, CI and test integration. All of this affects both
+human and machine workflows.</p>
+<p>While Haskell scales well in terms of code complexity… it doesn’t scale well
+in terms of build times. As an example, GHC’s own CI has turnaround times of 6
+hours. We want to bring them down to 2.</p>
+<h4 id="debugging-and-profiling">Debugging and profiling</h4>
+<p>Instead of helplessly dumping logs and binaries into LLM chats, we envision
+deterministic tools that allow precise and ergonomic enquiries:</p>
+<ul>
+<li>live step-through debugging</li>
+<li>actually useful stack traces</li>
+<li>beautiful performance analysis reports</li>
+</ul>
+<p>And all of that in your editor/IDE as well as through powerful CLI and scripting interfaces, the latter enabling power users as well as LLM-driven debugging (natively, without requiring any custom adapters like MCP).</p>
+<p>Debugging must be fun again, without littering <code>Debug.Trace.trace</code> all over
+your codebase.</p>
+<p>Documentation and interactive exploration will assist newcomers in understanding all caveats
+of laziness and GHC and should clearly explain how to leverage these tools.</p>
+<h4 id="onboarding-and-devx">Onboarding and DevX</h4>
+<p>In these times of low frustration tolerance, we are going to build the best
+onboarding experience in the programming language ecosystem, because it is
+the ultimate benchmark for developer experience as a whole.</p>
+<ul>
+<li>installation so quick that you’re wondering whether the installer even worked</li>
+<li>documentation so comprehensive and accessible that you never get stuck</li>
+<li>tooling so intuitive that you don’t have to constantly ask for support</li>
+</ul>
+<p>This can only be done if we commit to unix principles, which we summarize as:</p>
+<ul>
+<li>write programs that do one thing and do it well</li>
+<li>write programs that work together</li>
+<li>write programs that are extensible</li>
+</ul>
+<p>Documentation should be a joy to read, written by humans, for humans.</p>
+<h3 id="a-vision-of-a-secure-and-trustworthy-ecosystem">A vision of a secure and trustworthy ecosystem</h3>
+<p>Security and trust don’t get established by accident. Once trust is lost,
+it’s often irrecoverably lost.</p>
+<p>To protect our community assets and reputation, we need to:</p>
+<ul>
+<li>have the fastest incident response time among language ecosystems</li>
+<li>have penetration testers go through our infrastructure regularly</li>
+<li>make end users aware of vulnerabilities and mitigations</li>
+<li>build a robust cryptography library stack</li>
+<li>harden our supply chain</li>
+</ul>
+<p>We should further support attempts to utilize or extend the strengths of the
+Haskell language to boost practical applications of secure design and architecture,
+such as <a href="https://hackage.haskell.org/package/lio">Information Flow Control</a> or
+<a href="https://hackage.haskell.org/package/mac">Mandatory Access Control</a>.
+We’re also monitoring the efforts of <a href="https://ghc.serokell.io/dh">dependent types</a>
+and <a href="https://ucsd-progsys.github.io/liquidhaskell/">liquidhaskell</a>.</p>
+<h3 id="a-vision-of-stability">A vision of stability</h3>
+<p>What if we could compile Haskell software that’s 10 years old with the latest
+GHC, without any source code changes?</p>
+<p>While this might seem like an impossible goal to achieve… embarking on that
+journey is going to get us closer to a robust, stable and predictable ecosystem
+anyway.</p>
+<p>The questions we need to answer along the way are:</p>
+<ul>
+<li>how can users opt out of breaking changes?</li>
+<li>how long can we keep support windows open?</li>
+<li>how can we make the upgrade experience better?</li>
+</ul>
+<p>Not only requires this investment in GHC and core tooling, but also potentially
+support community efforts to maintain stable package sets or coordinate ecosystem
+upgrades, make cabal more ergonomic for complex use cases, spearhead and
+support stability policies and gather data about what parts of the ecosystem
+cause churn.</p>
+<p>We want Haskell to not only be a choice for fast moving startups, but also for
+large or conservative companies that do not want their workflows or
+software stacks disrupted. Stability will benefit both of these types of users,
+reduce cost and friction and build a reputation for Haskell as a modern
+language with a predictable ecosystem.</p>
+<h3 id="a-vision-of-a-flourishing-open-source-ecosystem">A vision of a flourishing open source ecosystem</h3>
+<p>All of the above is an attempt to support the Haskell open source ecosystem
+that we love. We are committed to open source, its values and the social
+aspect of it. Collaboration is how we engage with and inspire each other.</p>
+<p>We want to enable all the maintainers and volunteers who keep this ecosystem
+alive, many of them unknown, doing their part on a Saturday evening
+at the other end of the world.</p>
+<p>We code because we love to ship products. But we also code, because we want
+to socialize, meet people and have a good time. We’re committed to both of
+these values.</p>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+
+    <div class="max-w-screen-xl mx-auto text-center sm:px-12 lg:px-16 mt-32">
+  <div class="font-bold">SPONSORS</div>
+
+  <div class="mt-16">
+    <div class="font-bold">Gold</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://iohk.io/" target="_blank" class="block w-48 m-4"><img alt="IOHK" src="../assets/images/sponsors/iohk/iohk-683.png" width="683" height="200" srcset="../assets/images/sponsors/iohk/iohk-200.png 200w, ../assets/images/sponsors/iohk/iohk-400.png 400w, ../assets/images/sponsors/iohk/iohk-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://juspay.in" target="_blank" class="block w-48 m-4"><img alt="Juspay" src="../assets/images/sponsors/juspay/juspay-683.png" width="683" height="148" srcset="../assets/images/sponsors/juspay/juspay-200.png 200w, ../assets/images/sponsors/juspay/juspay-400.png 400w, ../assets/images/sponsors/juspay/juspay-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://mercury.com/" target="_blank" class="block w-48 m-4"><img alt="Mercury" src="../assets/images/sponsors/mercury/mercury-683.png" width="683" height="200" srcset="../assets/images/sponsors/mercury/mercury-200.png 200w, ../assets/images/sponsors/mercury/mercury-400.png 400w, ../assets/images/sponsors/mercury/mercury-683.png 683w" sizes="12rem"></a>
+    
+    <a href="https://www.sc.com/en/" target="_blank" class="block w-48 m-4"><img alt="Standard Chartered" src="../assets/images/sponsors/standard-chartered/scb-683.png" width="683" height="359" srcset="../assets/images/sponsors/standard-chartered/scb-200.png 200w, ../assets/images/sponsors/standard-chartered/scb-400.png 400w, ../assets/images/sponsors/standard-chartered/scb-683.png 683w" sizes="12rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Silver</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://obsidian.systems/" target="_blank" class="block w-36 m-4"><img alt="Obsidian Systems" src="../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png" width="683" height="200" srcset="../assets/images/sponsors/obsidian-systems/obsidian-systems-200.png 200w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-400.png 400w, ../assets/images/sponsors/obsidian-systems/obsidian-systems-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://tweag.io/" target="_blank" class="block w-36 m-4"><img alt="Tweag" src="../assets/images/sponsors/tweag/tweag-683.png" width="683" height="200" srcset="../assets/images/sponsors/tweag/tweag-200.png 200w, ../assets/images/sponsors/tweag/tweag-400.png 400w, ../assets/images/sponsors/tweag/tweag-683.png 683w" sizes="9rem"></a>
+    
+    <a href="https://well-typed.com/" target="_blank" class="block w-36 m-4"><img alt="Well-Typed" src="../assets/images/sponsors/well-typed/well-typed-683.png" width="683" height="200" srcset="../assets/images/sponsors/well-typed/well-typed-200.png 200w, ../assets/images/sponsors/well-typed/well-typed-400.png 400w, ../assets/images/sponsors/well-typed/well-typed-683.png 683w" sizes="9rem"></a>
+    
+  </div>
+
+  <div class="mt-16">
+    <div class="font-bold">Bronze</div>
+  </div>
+  <div class="flex flex-wrap items-center justify-center">
+    
+    <a href="https://www.channable.com/" target="_blank" class="block w-24 m-4"><img alt="Channable" src="../assets/images/sponsors/channable/channable-683.png" width="683" height="174" srcset="../assets/images/sponsors/channable/channable-200.png 200w, ../assets/images/sponsors/channable/channable-400.png 400w, ../assets/images/sponsors/channable/channable-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://www.digitalocean.com" target="_blank" class="block w-24 m-4"><img alt="DigitalOcean" src="../assets/images/sponsors/digital-ocean/DO-logo-683.png" width="683" height="683" srcset="../assets/images/sponsors/digital-ocean/DO-logo-200.png 200w, ../assets/images/sponsors/digital-ocean/DO-logo-400.png 400w, ../assets/images/sponsors/digital-ocean/DO-logo-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://opensource.google/" target="_blank" class="block w-24 m-4"><img alt="Google" src="../assets/images/sponsors/google/google-683.png" width="683" height="223" srcset="../assets/images/sponsors/google/google-200.png 200w, ../assets/images/sponsors/google/google-400.png 400w, ../assets/images/sponsors/google/google-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://qbaylogic.com/" target="_blank" class="block w-24 m-4"><img alt="QBayLogic" src="../assets/images/sponsors/qbaylogic/qbaylogic-683.png" width="683" height="108" srcset="../assets/images/sponsors/qbaylogic/qbaylogic-200.png 200w, ../assets/images/sponsors/qbaylogic/qbaylogic-400.png 400w, ../assets/images/sponsors/qbaylogic/qbaylogic-683.png 683w" sizes="6rem"></a>
+    
+    <a href="https://tripshot.com/" target="_blank" class="block w-24 m-4"><img alt="TripShot" src="../assets/images/sponsors/tripshot/tripshot-683.png" width="683" height="160" srcset="../assets/images/sponsors/tripshot/tripshot-200.png 200w, ../assets/images/sponsors/tripshot/tripshot-400.png 400w, ../assets/images/sponsors/tripshot/tripshot-683.png 683w" sizes="6rem"></a>
+    
+  </div>
+</div>
+
+<div class="mt-20 bg-gray-800 w-full py-20">
+  <div class="max-w-screen-xl mx-auto text-gray-300 text-lg px-6 lg:px-16">
+
+    <div class="flex flex-col space-y-8 text-center lg:flex-row lg:space-y-0">
+      <div class="lg:flex space-y-4 lg:gap-2 lg:flex-grow lg:space-y-0">
+        <div class="font-medium mt-1">To learn more about the Haskell Foundation </div>
+        <div class="ml-2">
+          <a href="../contact" class="arrow-link light">>> contact us</a>
+        </div>
+      </div>
+
+      <!-- Icon links need an accessible name and enough contrast on the dark footer. -->
+      <div class="flex space-x-4">
+        <a href="https://twitter.com/haskellfound" target="_blank" aria-label="Twitter" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-twitter" aria-hidden="true"></span></a>
+        <a href="https://www.linkedin.com/company/haskell-foundation-inc" target="_blank" aria-label="LinkedIn" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-linkedin-in" aria-hidden="true"></span></a>
+        <a href="https://discourse.haskell.org/c/haskell-foundation" target="_blank" aria-label="Discourse" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-discourse" aria-hidden="true"></span></a>
+        <a rel="me" href="https://mastodon.social/@haskell_foundation" target="_blank" aria-label="Mastodon" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-mastodon" aria-hidden="true"></span></a>
+        <a href="https://www.youtube.com/@HaskellFoundation" target="_blank" aria-label="YouTube" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-youtube" aria-hidden="true"></span></a>
+        <a href="https://github.com/haskellfoundation" target="_blank" aria-label="GitHub" class="text-4xl block text-gray-300 hover:text-white"><span class="fab fa-github" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <div class="flex flex-row">
+      <div class="mt-16 flex flex-col text-center flex-grow lg:flex-row lg:space-x-8 lg:space-y-0">
+        <img src="../assets/images/logos/hf-logo-100-alpha.png" width="100" height="81" class="h-8 w-auto" alt="Logo of the Haskell Foundation" />
+        <div class="font-medium">2026 © Haskell Foundation, <a class="text-brand-200 hover:text-white" href="https://github.com/haskellfoundation/haskellfoundation.github.io">submit website bug reports and fixes on GitHub</a></div>
+      </div>
+
+      <div class="text-sm mt-6 flex ml-8 flex-col justify-items-start text-left">
+        <div>Haskell Foundation, Inc.</div>
+        <div>2093 Philadelphia Pike #8119</div>
+        <div>Claymont, DE 19703</div>
+        <div>USA</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+
+</body>
+
+</html>
