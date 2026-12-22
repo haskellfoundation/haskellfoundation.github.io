@@ -43,7 +43,7 @@ When in doubt, run the title through the [Title Case Converter](https://titlecas
 
 If you would like to contribute code to fix a bug, add a new feature, or otherwise improve this site, pull requests are most welcome. It's a good idea to [submit an issue](https://github.com/haskellfoundation/haskellfoundation.github.io/issues/new) to discuss the change before plowing into writing code.
 
-> **Note:** Development happens on the `hakyll` branch. The `gh-pages` branch holds only the built site and is overwritten by CI.
+> **Note:** Development happens on the `main` branch. The `gh-pages` branch holds only the built site and is overwritten by CI.
 
 ## Building the site
 
@@ -112,7 +112,7 @@ We use GitHub Actions `.github/workflows/main.yml` to build the site for product
 
 The general steps are:
 
-1. Check out the `hakyll` branch
+1. Check out the `main` branch
 2. Install Haskell and Node.js
 3. Restore the cached build artefacts
 4. Build the dependencies, cache them, then build the `site` executable
@@ -120,7 +120,7 @@ The general steps are:
 6. Recompile the CSS (`cd tools/tailwind && npm ci && npm run build`) and fail if the committed `assets/css/tailwind.built.css` has drifted
 7. Commit the `_site` directory to the `gh-pages` branch with [github-pages-deploy-action](https://github.com/JamesIves/github-pages-deploy-action), which also deletes from `gh-pages` whatever `_site` no longer has, and push it
 
-Step 7 (the deploy) runs only on non-PR pushes to `hakyll`; pull requests build and stop after step 6.
+Step 7 (the deploy) runs only on non-PR pushes to `main`; pull requests build and stop after step 6.
 
 ## Code Quality
 
