@@ -11,5 +11,4 @@
 # To unpin something, delete its line. An empty list drops the whole band; a
 # path that names no page fails the build.
 featured:
-  - news/2026-09-27/save-the-date-amerihac-2027.markdown
 ---
